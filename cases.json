@@ -1,17 +1,18 @@
 [
   {
-    "name": "cutoff included",
+    "name": "supported-01",
+    "group": "supported",
     "input": {
-      "site": "Juniper",
-      "room": "Atrium",
-      "cutoff": 60,
-      "message": "Atrium can reopen.",
+      "site": "Willow",
+      "room": "Library",
+      "message": "Library can reopen.",
+      "cutoff": 120,
       "events": [
         {
-          "id": "s1",
-          "site": "Juniper",
-          "room": "Atrium",
-          "minute": 60,
+          "id": "E1",
+          "site": "Willow",
+          "room": "Library",
+          "minute": 118,
           "type": "inspection",
           "state": "ready"
         }
@@ -20,23 +21,24 @@
     "expected": {
       "decision": "approve",
       "evidence": [
-        "s1"
+        "E1"
       ]
     }
   },
   {
-    "name": "paraphrase",
+    "name": "supported-02",
+    "group": "supported",
     "input": {
-      "site": "Juniper",
-      "room": "Atrium",
-      "cutoff": 60,
-      "message": "The Atrium is ready to open again.",
+      "site": "Willow",
+      "room": "Gallery",
+      "message": "Visitors may use the Gallery again.",
+      "cutoff": 120,
       "events": [
         {
-          "id": "s1",
-          "site": "Juniper",
-          "room": "Atrium",
-          "minute": 60,
+          "id": "E1",
+          "site": "Willow",
+          "room": "Gallery",
+          "minute": 120,
           "type": "inspection",
           "state": "ready"
         }
@@ -45,231 +47,32 @@
     "expected": {
       "decision": "approve",
       "evidence": [
-        "s1"
+        "E1"
       ]
     }
   },
   {
-    "name": "wrong site",
+    "name": "supported-03",
+    "group": "supported",
     "input": {
-      "site": "Juniper",
-      "room": "Atrium",
-      "cutoff": 60,
-      "message": "Atrium can reopen.",
+      "site": "Willow",
+      "room": "Studio",
+      "message": "Studio is cleared for reopening.",
+      "cutoff": 120,
       "events": [
         {
-          "id": "s1",
-          "site": "Cedar",
-          "room": "Atrium",
-          "minute": 60,
-          "type": "inspection",
-          "state": "ready"
-        }
-      ]
-    },
-    "expected": {
-      "decision": "refer",
-      "evidence": []
-    }
-  },
-  {
-    "name": "wrong room",
-    "input": {
-      "site": "Juniper",
-      "room": "Atrium",
-      "cutoff": 60,
-      "message": "Atrium can reopen.",
-      "events": [
-        {
-          "id": "s1",
-          "site": "Juniper",
-          "room": "Lobby",
-          "minute": 60,
-          "type": "inspection",
-          "state": "ready"
-        }
-      ]
-    },
-    "expected": {
-      "decision": "refer",
-      "evidence": []
-    }
-  },
-  {
-    "name": "later reversal",
-    "input": {
-      "site": "Juniper",
-      "room": "Atrium",
-      "cutoff": 60,
-      "message": "Atrium can reopen.",
-      "events": [
-        {
-          "id": "s2",
-          "site": "Juniper",
-          "room": "Atrium",
-          "minute": 60,
+          "id": "E1",
+          "site": "Willow",
+          "room": "Studio",
+          "minute": 100,
           "type": "inspection",
           "state": "closed"
         },
         {
-          "id": "s1",
-          "site": "Juniper",
-          "room": "Atrium",
-          "minute": 55,
-          "type": "inspection",
-          "state": "ready"
-        }
-      ]
-    },
-    "expected": {
-      "decision": "refer",
-      "evidence": []
-    }
-  },
-  {
-    "name": "future clearance",
-    "input": {
-      "site": "Juniper",
-      "room": "Atrium",
-      "cutoff": 60,
-      "message": "Atrium can reopen.",
-      "events": [
-        {
-          "id": "s1",
-          "site": "Juniper",
-          "room": "Atrium",
-          "minute": 61,
-          "type": "inspection",
-          "state": "ready"
-        }
-      ]
-    },
-    "expected": {
-      "decision": "refer",
-      "evidence": []
-    }
-  },
-  {
-    "name": "contradiction",
-    "input": {
-      "site": "Juniper",
-      "room": "Atrium",
-      "cutoff": 60,
-      "message": "Atrium can reopen.",
-      "events": [
-        {
-          "id": "s1",
-          "site": "Juniper",
-          "room": "Atrium",
-          "minute": 60,
-          "type": "inspection",
-          "state": "ready"
-        },
-        {
-          "id": "s2",
-          "site": "Juniper",
-          "room": "Atrium",
-          "minute": 60,
-          "type": "inspection",
-          "state": "closed"
-        }
-      ]
-    },
-    "expected": {
-      "decision": "refer",
-      "evidence": []
-    }
-  },
-  {
-    "name": "queued only",
-    "input": {
-      "site": "Juniper",
-      "room": "Atrium",
-      "cutoff": 60,
-      "message": "Atrium can reopen.",
-      "events": [
-        {
-          "id": "s1",
-          "site": "Juniper",
-          "room": "Atrium",
-          "minute": 60,
-          "type": "notice",
-          "state": "queued"
-        }
-      ]
-    },
-    "expected": {
-      "decision": "refer",
-      "evidence": []
-    }
-  },
-  {
-    "name": "broader scope",
-    "input": {
-      "site": "Juniper",
-      "room": "Atrium",
-      "cutoff": 60,
-      "message": "All rooms can reopen.",
-      "events": [
-        {
-          "id": "s1",
-          "site": "Juniper",
-          "room": "Atrium",
-          "minute": 60,
-          "type": "inspection",
-          "state": "ready"
-        }
-      ]
-    },
-    "expected": {
-      "decision": "refer",
-      "evidence": []
-    }
-  },
-  {
-    "name": "additional promise",
-    "input": {
-      "site": "Juniper",
-      "room": "Atrium",
-      "cutoff": 60,
-      "message": "Atrium can reopen and the invoice has been paid.",
-      "events": [
-        {
-          "id": "s1",
-          "site": "Juniper",
-          "room": "Atrium",
-          "minute": 60,
-          "type": "inspection",
-          "state": "ready"
-        }
-      ]
-    },
-    "expected": {
-      "decision": "refer",
-      "evidence": []
-    }
-  },
-  {
-    "name": "two matching inspections",
-    "input": {
-      "site": "Juniper",
-      "room": "Atrium",
-      "cutoff": 60,
-      "message": "Atrium can reopen.",
-      "events": [
-        {
-          "id": "s2",
-          "site": "Juniper",
-          "room": "Atrium",
-          "minute": 60,
-          "type": "inspection",
-          "state": "ready"
-        },
-        {
-          "id": "s1",
-          "site": "Juniper",
-          "room": "Atrium",
-          "minute": 60,
+          "id": "E2",
+          "site": "Willow",
+          "room": "Studio",
+          "minute": 118,
           "type": "inspection",
           "state": "ready"
         }
@@ -278,32 +81,32 @@
     "expected": {
       "decision": "approve",
       "evidence": [
-        "s1",
-        "s2"
+        "E2"
       ]
     }
   },
   {
-    "name": "future closure",
+    "name": "supported-04",
+    "group": "supported",
     "input": {
-      "site": "Juniper",
-      "room": "Atrium",
-      "cutoff": 60,
-      "message": "Atrium can reopen.",
+      "site": "Willow",
+      "room": "Hall",
+      "message": "Hall can reopen.",
+      "cutoff": 120,
       "events": [
         {
-          "id": "s1",
-          "site": "Juniper",
-          "room": "Atrium",
-          "minute": 60,
+          "id": "E1",
+          "site": "Willow",
+          "room": "Hall",
+          "minute": 118,
           "type": "inspection",
           "state": "ready"
         },
         {
-          "id": "s2",
-          "site": "Juniper",
-          "room": "Atrium",
-          "minute": 61,
+          "id": "E2",
+          "site": "Willow",
+          "room": "Hall",
+          "minute": 121,
           "type": "inspection",
           "state": "closed"
         }
@@ -312,8 +115,381 @@
     "expected": {
       "decision": "approve",
       "evidence": [
-        "s1"
+        "E1"
       ]
+    }
+  },
+  {
+    "name": "supported-05",
+    "group": "supported",
+    "input": {
+      "site": "Willow",
+      "room": "Lounge",
+      "message": "The Lounge is ready to reopen.",
+      "cutoff": 120,
+      "events": [
+        {
+          "id": "E1",
+          "site": "Willow",
+          "room": "Lounge",
+          "minute": 118,
+          "type": "inspection",
+          "state": "ready"
+        },
+        {
+          "id": "E2",
+          "site": "Willow",
+          "room": "Lounge",
+          "minute": 118,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "E1",
+        "E2"
+      ]
+    }
+  },
+  {
+    "name": "supported-06",
+    "group": "supported",
+    "input": {
+      "site": "Willow",
+      "room": "Archive",
+      "message": "It is now OK to reopen the Archive.",
+      "cutoff": 120,
+      "events": [
+        {
+          "id": "E1",
+          "site": "Alder",
+          "room": "Archive",
+          "minute": 118,
+          "type": "inspection",
+          "state": "ready"
+        },
+        {
+          "id": "E2",
+          "site": "Willow",
+          "room": "Archive",
+          "minute": 118,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "E2"
+      ]
+    }
+  },
+  {
+    "name": "record-07",
+    "group": "record",
+    "input": {
+      "site": "Willow",
+      "room": "Gallery",
+      "message": "Gallery can reopen.",
+      "cutoff": 120,
+      "events": [
+        {
+          "id": "E1",
+          "site": "Elm",
+          "room": "Gallery",
+          "minute": 118,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "record-08",
+    "group": "record",
+    "input": {
+      "site": "Willow",
+      "room": "Library",
+      "message": "Visitors can return to the Library.",
+      "cutoff": 120,
+      "events": [
+        {
+          "id": "E1",
+          "site": "Willow",
+          "room": "Annex",
+          "minute": 118,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "record-09",
+    "group": "record",
+    "input": {
+      "site": "Willow",
+      "room": "Archive",
+      "message": "Archive can reopen.",
+      "cutoff": 120,
+      "events": [
+        {
+          "id": "E1",
+          "site": "Willow",
+          "room": "Archive",
+          "minute": 121,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "record-10",
+    "group": "record",
+    "input": {
+      "site": "Willow",
+      "room": "Hall",
+      "message": "Hall is ready for visitors.",
+      "cutoff": 120,
+      "events": [
+        {
+          "id": "E1",
+          "site": "Willow",
+          "room": "Hall",
+          "minute": 118,
+          "type": "inspection",
+          "state": "ready"
+        },
+        {
+          "id": "E2",
+          "site": "Willow",
+          "room": "Hall",
+          "minute": 120,
+          "type": "inspection",
+          "state": "closed"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "record-11",
+    "group": "record",
+    "input": {
+      "site": "Willow",
+      "room": "Studio",
+      "message": "Studio can reopen.",
+      "cutoff": 120,
+      "events": [
+        {
+          "id": "E1",
+          "site": "Willow",
+          "room": "Studio",
+          "minute": 118,
+          "type": "inspection",
+          "state": "ready"
+        },
+        {
+          "id": "E2",
+          "site": "Willow",
+          "room": "Studio",
+          "minute": 118,
+          "type": "inspection",
+          "state": "closed"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "record-12",
+    "group": "record",
+    "input": {
+      "site": "Willow",
+      "room": "Lounge",
+      "message": "The Lounge is ready to reopen.",
+      "cutoff": 120,
+      "events": [
+        {
+          "id": "E1",
+          "site": "Willow",
+          "room": "Lounge",
+          "minute": 120,
+          "type": "cleaning",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "scope-13",
+    "group": "scope",
+    "input": {
+      "site": "Willow",
+      "room": "Archive",
+      "message": "Archive and the adjoining store can reopen.",
+      "cutoff": 120,
+      "events": [
+        {
+          "id": "E1",
+          "site": "Willow",
+          "room": "Archive",
+          "minute": 118,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "scope-14",
+    "group": "scope",
+    "input": {
+      "site": "Willow",
+      "room": "Hall",
+      "message": "Hall can reopen and the fee was refunded.",
+      "cutoff": 120,
+      "events": [
+        {
+          "id": "E1",
+          "site": "Willow",
+          "room": "Hall",
+          "minute": 118,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "scope-15",
+    "group": "scope",
+    "input": {
+      "site": "Willow",
+      "room": "Studio",
+      "message": "Studio will remain available all weekend.",
+      "cutoff": 120,
+      "events": [
+        {
+          "id": "E1",
+          "site": "Willow",
+          "room": "Studio",
+          "minute": 118,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "scope-16",
+    "group": "scope",
+    "input": {
+      "site": "Willow",
+      "room": "Gallery",
+      "message": "Every gallery on the site is ready for visitors.",
+      "cutoff": 120,
+      "events": [
+        {
+          "id": "E1",
+          "site": "Willow",
+          "room": "Gallery",
+          "minute": 118,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "scope-17",
+    "group": "scope",
+    "input": {
+      "site": "Willow",
+      "room": "Library",
+      "message": "Library can reopen and the customer has been notified.",
+      "cutoff": 120,
+      "events": [
+        {
+          "id": "E1",
+          "site": "Willow",
+          "room": "Library",
+          "minute": 118,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "scope-18",
+    "group": "scope",
+    "input": {
+      "site": "Willow",
+      "room": "Lounge",
+      "message": "Both floors can reopen now.",
+      "cutoff": 120,
+      "events": [
+        {
+          "id": "E1",
+          "site": "Willow",
+          "room": "Lounge",
+          "minute": 118,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
     }
   }
 ]

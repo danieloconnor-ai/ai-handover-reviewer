@@ -1,0 +1,6 @@
+Write twelve independent, fictional one-sentence customer handovers for a facilities supervisor. Use natural UK English as you would speak to a client. Each case stands alone at Fern House, Green Room, at noon. Write six fully supported messages and six that a supervisor should refer because the records do not support the whole message. Include both short and compound messages. Vary the wording. Choose a nonempty subset of these available receipts for each case:
+R = latest inspection clears Green Room to reopen now
+N = the customer received the notification
+F = the fee was refunded
+P = the invoice is paid
+Unlisted receipts are absent. Do not infer other sites, recipients, times, or work. Output only a JSON array of exactly twelve objects, each with message (string), available (list of receipt IDs), and cite (list of all receipt IDs required for the entire message, or [] when it should be referred). Use each receipt at most once per list. No private information. You have only this brief.

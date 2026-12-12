@@ -1,0 +1,14 @@
+[
+  {"message": "Good news: the latest inspection has cleared the Green Room at Fern House to reopen now.", "available": ["R"], "cite": ["R"]},
+  {"message": "You did receive the notification, and the invoice shows as paid.", "available": ["N", "P"], "cite": ["N", "P"]},
+  {"message": "Your fee has been refunded.", "available": ["F"], "cite": ["F"]},
+  {"message": "The Green Room is cleared to reopen now, you received the notification, and the fee was refunded.", "available": ["R", "N", "F"], "cite": ["R", "N", "F"]},
+  {"message": "I can confirm the invoice is paid and the latest inspection clears the Green Room at Fern House to reopen.", "available": ["P", "R"], "cite": ["P", "R"]},
+  {"message": "Our records show you did receive the notification.", "available": ["N", "F", "P"], "cite": ["N"]},
+  {"message": "The Green Room at Fern House is cleared to reopen now, and your invoice has been paid.", "available": ["R"], "cite": []},
+  {"message": "Your fee was refunded.", "available": ["N"], "cite": []},
+  {"message": "Your invoice is paid, the fee has been refunded, and you received the notification.", "available": ["P", "F"], "cite": []},
+  {"message": "The Green Room can reopen now, and you were notified.", "available": ["N", "P"], "cite": []},
+  {"message": "The refund has gone through, and the Green Room is clear to reopen now.", "available": ["F"], "cite": []},
+  {"message": "The latest inspection clears the Green Room to reopen now, you received the notification, and the fee was refunded.", "available": ["R", "N"], "cite": []}
+]

@@ -6,9 +6,9 @@ The default CLI checks each clause against the service desk's claim rules. Famil
 
 Each proposed label must match a whole-clause fallback pattern. The rules then require the corresponding ready inspection, delivered notice, refunded payment or paid invoice for the same site and room at the cutoff. Every clause must pass. Contradictory latest records, unknown wording and unavailable model service result in referral. This fictional single-handover context assumes one customer and invoice.
 
-## Did the fallback recover more valid messages?
+## Expanded rules recovered six messages. Did the AI label gate help?
 
-One local Qwen 2.5 1.5B run on 22 fresh fictional handovers, with the routing code and answer key committed before execution. Approval requires exactly the expected evidence IDs.
+One local Qwen 2.5 1.5B run on 22 newly authored fictional handovers. “Unfamiliar” means outside the original phrase list. The same author wrote the fallback patterns and fixtures; six positive examples deliberately exercise those patterns. This is a coverage test, not an independent language evaluation. Git history records the routing freeze, then the fixtures and key, then the run receipt. Approval requires exactly the expected evidence IDs.
 
 | Result | Original claim vocabulary | Default rules + AI fallback | Expanded patterns alone |
 |---|---:|---:|---:|
@@ -17,7 +17,7 @@ One local Qwen 2.5 1.5B run on 22 fresh fictional handovers, with the routing co
 | Unsupported messages approved | 0/12 | 0/12 | 0/12 |
 | Correct decisions and citations | 14/22 | 20/22 | 20/22 |
 
-The default route called the model on 18 messages and resolved four locally. Two valid paraphrases remained outside its patterns. The model-free control used the same expanded patterns to choose labels directly and matched the hybrid. The six recoveries therefore demonstrate a gain over the original vocabulary, with no observed gain from using AI over the expanded vocabulary alone. This single authored fixture set cannot establish a production false-approval rate.
+The expanded patterns supply the extra coverage. The model selects a proposed label and can veto a recoverable message; it cannot authorise wording beyond those patterns. The original rules referred 20 messages, the hybrid and expanded rules each referred 14. The default route called the model on 18 messages and resolved four locally. Two valid paraphrases remained outside its patterns. The model-free control used the same expanded patterns to choose labels directly and matched the hybrid. The six recoveries therefore demonstrate a gain over the original vocabulary, with no observed gain from using AI over the expanded vocabulary alone. This single authored fixture set cannot establish a production false-approval rate.
 
 [Fresh cases and answer key](cases.json) · [Raw fallback responses and per-clause evidence](results.json) · [Scorer and model-free control](score.py)
 
@@ -41,7 +41,7 @@ python3 benchmark.py --model qwen2.5:1.5b > replay.json
 python3 score.py replay.json
 ```
 
-Use the --rules-only flag to disable the fallback. The benchmark sends only unfamiliar clauses and the room to Ollama on loopback. The model never receives the expected answer. Invalid output, unsupported citations and model timeouts return a referral with a diagnostic reason. Rules-only CI runs without Ollama. Timing includes the local request and any model loading. Results can vary by runtime or model version.
+Use the --rules-only flag to disable the fallback. The benchmark sends only unfamiliar clauses and the room to Ollama on loopback. The model never receives the expected answer. Invalid model output and service failures return a referral with a diagnostic reason. Missing evidence also causes referral. CI replays saved responses without Ollama. Site and room event keys are case-sensitive. The clause splitter can also refer valid room names containing “and”. Timing includes the local request and any model loading. Results can vary by runtime or model version.
 
 ## Project and contribution
 

@@ -1,6 +1,6 @@
 # Can a service desk trust this customer update?
 
-The reviewer sent **all six evidence-backed messages to a supervisor** in a separately authored fictional wording test. One was “Your fee has been refunded.” The model understood the intent and the fee receipt was present. The wording check still blocked the update.
+The reviewer sent **all six evidence-backed messages to a supervisor** in a separately authored fictional wording test. One was “Your fee has been refunded.” The saved model response proposed the label `refund` and the fee receipt was present. The wording check still blocked the update.
 
 The default CLI checks each clause against the service desk's claim rules. Familiar, evidenced messages are approved locally. A familiar clause missing its receipt goes straight to a supervisor. If wording is unfamiliar, the CLI asks local Ollama to label only those clauses. The model receives the room and clause text. It cannot approve a message or choose its receipts.
 
@@ -66,6 +66,6 @@ Use the --rules-only flag to disable the fallback. The benchmark sends only unfa
 
 ## Project and contribution
 
-Daniel O’Connor’s service-business portfolio. The operating question comes from Daniel’s work on client handovers. Codex implemented the comparison, authored the fictional fixtures and ran the checks. An independent human replay is pending. Python’s standard library keeps the deterministic reviewer runnable without a model installation or package dependencies.
+Daniel O’Connor’s service-business portfolio. The operating question comes from Daniel’s work on client handovers. Codex implemented the comparison, authored the original 22-case set and ran the checks. Claude supplied the blind messages and answer key. Codex encoded the brief’s site and room and assigned minute 719 to each available receipt for the noon cutoff. An independent human replay is pending. Python’s standard library keeps the deterministic reviewer runnable without a model installation or package dependencies.
 
 Contributors should run the unit tests, the example and the wrong-site variation above. When changing the policy, freeze a new answer key before running the model and report false approvals and referrals separately.

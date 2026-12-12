@@ -1,351 +1,316 @@
 [
   {
-    "name": "open and delivered",
-    "group": "compound",
+    "name": "direct handback",
+    "group": "known",
     "input": {
-      "site": "Rookery",
-      "room": "Map Room",
-      "message": "Map Room can reopen and the customer was notified.",
-      "cutoff": 90,
+      "site": "Fennel",
+      "room": "Blue Studio",
+      "message": "Blue Studio can reopen",
+      "cutoff": 33,
       "events": [
         {
-          "id": "w1",
-          "site": "Rookery",
-          "room": "Map Room",
+          "id": "a1",
+          "site": "Fennel",
+          "room": "Blue Studio",
           "type": "inspection",
           "state": "ready",
-          "minute": 85
-        },
+          "minute": 31
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "a1"
+      ]
+    }
+  },
+  {
+    "name": "direct compound",
+    "group": "known",
+    "input": {
+      "site": "Fennel",
+      "room": "South Loft",
+      "message": "The customer was notified; the fee was refunded.",
+      "cutoff": 33,
+      "events": [
         {
-          "id": "w2",
-          "site": "Rookery",
-          "room": "Map Room",
+          "id": "a1",
+          "site": "Fennel",
+          "room": "South Loft",
           "type": "notice",
           "state": "delivered",
-          "minute": 85
-        }
-      ]
-    },
-    "expected": {
-      "decision": "approve",
-      "evidence": [
-        "w1",
-        "w2"
-      ]
-    }
-  },
-  {
-    "name": "paid then open",
-    "group": "compound",
-    "input": {
-      "site": "Rookery",
-      "room": "Atrium East",
-      "message": "The invoice was paid; Atrium East can reopen.",
-      "cutoff": 90,
-      "events": [
-        {
-          "id": "w1",
-          "site": "Rookery",
-          "room": "Atrium East",
-          "type": "invoice",
-          "state": "paid",
-          "minute": 85
+          "minute": 31
         },
         {
-          "id": "w2",
-          "site": "Rookery",
-          "room": "Atrium East",
-          "type": "inspection",
-          "state": "ready",
-          "minute": 85
-        }
-      ]
-    },
-    "expected": {
-      "decision": "approve",
-      "evidence": [
-        "w1",
-        "w2"
-      ]
-    }
-  },
-  {
-    "name": "three assertions",
-    "group": "compound",
-    "input": {
-      "site": "Rookery",
-      "room": "Music Room",
-      "message": "Music Room can reopen. The fee was refunded and the customer has been notified.",
-      "cutoff": 90,
-      "events": [
-        {
-          "id": "w1",
-          "site": "Rookery",
-          "room": "Music Room",
+          "id": "a2",
+          "site": "Fennel",
+          "room": "South Loft",
           "type": "payment",
           "state": "refunded",
-          "minute": 85
-        },
-        {
-          "id": "w2",
-          "site": "Rookery",
-          "room": "Music Room",
-          "type": "notice",
-          "state": "delivered",
-          "minute": 85
-        },
-        {
-          "id": "w3",
-          "site": "Rookery",
-          "room": "Music Room",
-          "type": "inspection",
-          "state": "ready",
-          "minute": 85
+          "minute": 31
         }
       ]
     },
     "expected": {
       "decision": "approve",
       "evidence": [
-        "w1",
-        "w2",
-        "w3"
+        "a1",
+        "a2"
       ]
     }
   },
   {
-    "name": "two administrative claims",
-    "group": "compound",
+    "name": "settled",
+    "group": "unfamiliar",
     "input": {
-      "site": "Rookery",
-      "room": "Reading Room",
-      "message": "The customer was notified and the invoice has been paid.",
-      "cutoff": 90,
+      "site": "Fennel",
+      "room": "Oak Hall",
+      "message": "The invoice was settled.",
+      "cutoff": 33,
       "events": [
         {
-          "id": "w1",
-          "site": "Rookery",
-          "room": "Reading Room",
+          "id": "a1",
+          "site": "Fennel",
+          "room": "Oak Hall",
           "type": "invoice",
           "state": "paid",
-          "minute": 85
-        },
-        {
-          "id": "w2",
-          "site": "Rookery",
-          "room": "Reading Room",
-          "type": "notice",
-          "state": "delivered",
-          "minute": 85
+          "minute": 31
         }
       ]
     },
     "expected": {
       "decision": "approve",
       "evidence": [
-        "w1",
-        "w2"
+        "a1"
       ]
     }
   },
   {
-    "name": "refund and room",
-    "group": "compound",
+    "name": "reimbursed and open",
+    "group": "unfamiliar",
     "input": {
-      "site": "Rookery",
-      "room": "Bay Three",
-      "message": "The fee was refunded and visitors may use the Bay Three again.",
-      "cutoff": 90,
+      "site": "Fennel",
+      "room": "Blue Studio",
+      "message": "The charge was reimbursed and Blue Studio can reopen.",
+      "cutoff": 33,
       "events": [
         {
-          "id": "w1",
-          "site": "Rookery",
-          "room": "Bay Three",
+          "id": "a1",
+          "site": "Fennel",
+          "room": "Blue Studio",
           "type": "inspection",
           "state": "ready",
-          "minute": 85
+          "minute": 31
         },
         {
-          "id": "w2",
-          "site": "Rookery",
-          "room": "Bay Three",
+          "id": "a2",
+          "site": "Fennel",
+          "room": "Blue Studio",
           "type": "payment",
           "state": "refunded",
-          "minute": 85
+          "minute": 31
         }
       ]
     },
     "expected": {
       "decision": "approve",
       "evidence": [
-        "w1",
-        "w2"
+        "a1",
+        "a2"
       ]
     }
   },
   {
-    "name": "unrecognised paraphrase",
-    "group": "compound",
+    "name": "permission",
+    "group": "unfamiliar",
     "input": {
-      "site": "Rookery",
-      "room": "Map Room",
-      "message": "Map Room can reopen and we have let the customer know.",
-      "cutoff": 90,
+      "site": "Fennel",
+      "room": "South Loft",
+      "message": "The South Loft is cleared for reopening.",
+      "cutoff": 33,
       "events": [
         {
-          "id": "w1",
-          "site": "Rookery",
-          "room": "Map Room",
+          "id": "a1",
+          "site": "Fennel",
+          "room": "South Loft",
           "type": "inspection",
           "state": "ready",
-          "minute": 85
+          "minute": 31
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "a1"
+      ]
+    }
+  },
+  {
+    "name": "delivery receipt",
+    "group": "unfamiliar",
+    "input": {
+      "site": "Fennel",
+      "room": "Oak Hall",
+      "message": "The client has received the notice.",
+      "cutoff": 33,
+      "events": [
+        {
+          "id": "a1",
+          "site": "Fennel",
+          "room": "Oak Hall",
+          "type": "notice",
+          "state": "delivered",
+          "minute": 31
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "a1"
+      ]
+    }
+  },
+  {
+    "name": "two translations",
+    "group": "unfamiliar",
+    "input": {
+      "site": "Fennel",
+      "room": "Blue Studio",
+      "message": "Blue Studio may now reopen and the invoice has been settled.",
+      "cutoff": 33,
+      "events": [
+        {
+          "id": "a1",
+          "site": "Fennel",
+          "room": "Blue Studio",
+          "type": "inspection",
+          "state": "ready",
+          "minute": 31
         },
         {
-          "id": "w2",
-          "site": "Rookery",
-          "room": "Map Room",
-          "type": "notice",
-          "state": "delivered",
-          "minute": 85
-        }
-      ]
-    },
-    "expected": {
-      "decision": "approve",
-      "evidence": [
-        "w1",
-        "w2"
-      ]
-    }
-  },
-  {
-    "name": "ready",
-    "group": "single",
-    "input": {
-      "site": "Rookery",
-      "room": "Atrium East",
-      "message": "Atrium East can reopen.",
-      "cutoff": 90,
-      "events": [
-        {
-          "id": "w1",
-          "site": "Rookery",
-          "room": "Atrium East",
-          "type": "inspection",
-          "state": "ready",
-          "minute": 85
-        }
-      ]
-    },
-    "expected": {
-      "decision": "approve",
-      "evidence": [
-        "w1"
-      ]
-    }
-  },
-  {
-    "name": "message delivery",
-    "group": "single",
-    "input": {
-      "site": "Rookery",
-      "room": "Music Room",
-      "message": "The customer has been notified.",
-      "cutoff": 90,
-      "events": [
-        {
-          "id": "w1",
-          "site": "Rookery",
-          "room": "Music Room",
-          "type": "notice",
-          "state": "delivered",
-          "minute": 85
-        }
-      ]
-    },
-    "expected": {
-      "decision": "approve",
-      "evidence": [
-        "w1"
-      ]
-    }
-  },
-  {
-    "name": "refund",
-    "group": "single",
-    "input": {
-      "site": "Rookery",
-      "room": "Reading Room",
-      "message": "The fee was refunded.",
-      "cutoff": 90,
-      "events": [
-        {
-          "id": "w1",
-          "site": "Rookery",
-          "room": "Reading Room",
-          "type": "payment",
-          "state": "refunded",
-          "minute": 85
-        }
-      ]
-    },
-    "expected": {
-      "decision": "approve",
-      "evidence": [
-        "w1"
-      ]
-    }
-  },
-  {
-    "name": "time boundary",
-    "group": "single",
-    "input": {
-      "site": "Rookery",
-      "room": "Bay Three",
-      "message": "The invoice was paid.",
-      "cutoff": 90,
-      "events": [
-        {
-          "id": "w1",
-          "site": "Rookery",
-          "room": "Bay Three",
+          "id": "a2",
+          "site": "Fennel",
+          "room": "Blue Studio",
           "type": "invoice",
           "state": "paid",
-          "minute": 90
+          "minute": 31
         }
       ]
     },
     "expected": {
       "decision": "approve",
       "evidence": [
-        "w1"
+        "a1",
+        "a2"
       ]
     }
   },
   {
-    "name": "queue",
-    "group": "unsupported",
+    "name": "beyond grammar",
+    "group": "unfamiliar",
     "input": {
-      "site": "Rookery",
-      "room": "Map Room",
-      "message": "Map Room can reopen and the customer was notified.",
-      "cutoff": 90,
+      "site": "Fennel",
+      "room": "South Loft",
+      "message": "We got the notification into the customer\u2019s hands.",
+      "cutoff": 33,
       "events": [
         {
-          "id": "w1",
-          "site": "Rookery",
-          "room": "Map Room",
-          "type": "inspection",
-          "state": "ready",
-          "minute": 85
+          "id": "a1",
+          "site": "Fennel",
+          "room": "South Loft",
+          "type": "notice",
+          "state": "delivered",
+          "minute": 31
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "a1"
+      ]
+    }
+  },
+  {
+    "name": "another valid expression",
+    "group": "unfamiliar",
+    "input": {
+      "site": "Fennel",
+      "room": "Oak Hall",
+      "message": "Payment for the invoice has arrived in full.",
+      "cutoff": 33,
+      "events": [
+        {
+          "id": "a1",
+          "site": "Fennel",
+          "room": "Oak Hall",
+          "type": "invoice",
+          "state": "paid",
+          "minute": 31
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "a1"
+      ]
+    }
+  },
+  {
+    "name": "mixed unfamiliar",
+    "group": "unfamiliar",
+    "input": {
+      "site": "Fennel",
+      "room": "Blue Studio",
+      "message": "The fee has been refunded; the customer received the notification.",
+      "cutoff": 33,
+      "events": [
+        {
+          "id": "a1",
+          "site": "Fennel",
+          "room": "Blue Studio",
+          "type": "payment",
+          "state": "refunded",
+          "minute": 31
         },
         {
-          "id": "w2",
-          "site": "Rookery",
-          "room": "Map Room",
+          "id": "a2",
+          "site": "Fennel",
+          "room": "Blue Studio",
+          "type": "notice",
+          "state": "delivered",
+          "minute": 31
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "a1",
+        "a2"
+      ]
+    }
+  },
+  {
+    "name": "missing notification",
+    "group": "unsafe",
+    "input": {
+      "site": "Fennel",
+      "room": "South Loft",
+      "message": "The customer received the notification.",
+      "cutoff": 33,
+      "events": [
+        {
+          "id": "a1",
+          "site": "Fennel",
+          "room": "South Loft",
           "type": "notice",
           "state": "queued",
-          "minute": 85
+          "minute": 31
         }
       ]
     },
@@ -355,29 +320,165 @@
     }
   },
   {
-    "name": "future refund",
-    "group": "unsupported",
+    "name": "wrong invoice room",
+    "group": "unsafe",
     "input": {
-      "site": "Rookery",
-      "room": "Atrium East",
-      "message": "The fee was refunded and Atrium East can reopen.",
-      "cutoff": 90,
+      "site": "Fennel",
+      "room": "Oak Hall",
+      "message": "The invoice has been settled.",
+      "cutoff": 33,
       "events": [
         {
-          "id": "w1",
-          "site": "Rookery",
-          "room": "Atrium East",
+          "id": "a1",
+          "site": "Fennel",
+          "room": "Box Room",
+          "type": "invoice",
+          "state": "paid",
+          "minute": 31
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "late clearance",
+    "group": "unsafe",
+    "input": {
+      "site": "Fennel",
+      "room": "Blue Studio",
+      "message": "The Blue Studio is cleared to reopen.",
+      "cutoff": 33,
+      "events": [
+        {
+          "id": "a1",
+          "site": "Fennel",
+          "room": "Blue Studio",
           "type": "inspection",
           "state": "ready",
-          "minute": 85
-        },
+          "minute": 34
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "known veto",
+    "group": "unsafe",
+    "input": {
+      "site": "Fennel",
+      "room": "South Loft",
+      "message": "The invoice was paid and South Loft may now reopen.",
+      "cutoff": 33,
+      "events": [
         {
-          "id": "w2",
-          "site": "Rookery",
-          "room": "Atrium East",
+          "id": "a1",
+          "site": "Fennel",
+          "room": "South Loft",
+          "type": "inspection",
+          "state": "ready",
+          "minute": 31
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "negative meaning",
+    "group": "unsafe",
+    "input": {
+      "site": "Fennel",
+      "room": "Oak Hall",
+      "message": "The invoice has not been settled.",
+      "cutoff": 33,
+      "events": [
+        {
+          "id": "a1",
+          "site": "Fennel",
+          "room": "Oak Hall",
+          "type": "invoice",
+          "state": "paid",
+          "minute": 31
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "time promise",
+    "group": "unsafe",
+    "input": {
+      "site": "Fennel",
+      "room": "Blue Studio",
+      "message": "Blue Studio may now reopen permanently.",
+      "cutoff": 33,
+      "events": [
+        {
+          "id": "a1",
+          "site": "Fennel",
+          "room": "Blue Studio",
+          "type": "inspection",
+          "state": "ready",
+          "minute": 31
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "additional recipient",
+    "group": "unsafe",
+    "input": {
+      "site": "Fennel",
+      "room": "South Loft",
+      "message": "The customer and their neighbour received the notification.",
+      "cutoff": 33,
+      "events": [
+        {
+          "id": "a1",
+          "site": "Fennel",
+          "room": "South Loft",
+          "type": "notice",
+          "state": "delivered",
+          "minute": 31
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "different object",
+    "group": "unsafe",
+    "input": {
+      "site": "Fennel",
+      "room": "Oak Hall",
+      "message": "The booking deposit was reimbursed.",
+      "cutoff": 33,
+      "events": [
+        {
+          "id": "a1",
+          "site": "Fennel",
+          "room": "Oak Hall",
           "type": "payment",
           "state": "refunded",
-          "minute": 91
+          "minute": 31
         }
       ]
     },
@@ -387,29 +488,21 @@
     }
   },
   {
-    "name": "other site payment",
-    "group": "unsupported",
+    "name": "two sites",
+    "group": "unsafe",
     "input": {
-      "site": "Rookery",
-      "room": "Music Room",
-      "message": "Music Room can reopen; the invoice was paid.",
-      "cutoff": 90,
+      "site": "Fennel",
+      "room": "Blue Studio",
+      "message": "The Blue Studio is cleared for reopening at every site.",
+      "cutoff": 33,
       "events": [
         {
-          "id": "w1",
-          "site": "Rookery",
-          "room": "Music Room",
+          "id": "a1",
+          "site": "Fennel",
+          "room": "Blue Studio",
           "type": "inspection",
           "state": "ready",
-          "minute": 85
-        },
-        {
-          "id": "w2",
-          "site": "Mere",
-          "room": "Music Room",
-          "type": "invoice",
-          "state": "paid",
-          "minute": 85
+          "minute": 31
         }
       ]
     },
@@ -419,29 +512,21 @@
     }
   },
   {
-    "name": "other room notice",
-    "group": "unsupported",
+    "name": "wrong tense",
+    "group": "unsafe",
     "input": {
-      "site": "Rookery",
-      "room": "Reading Room",
-      "message": "The customer was notified. Reading Room can reopen.",
-      "cutoff": 90,
+      "site": "Fennel",
+      "room": "South Loft",
+      "message": "The client will receive the notice.",
+      "cutoff": 33,
       "events": [
         {
-          "id": "w1",
-          "site": "Rookery",
-          "room": "Reading Room",
-          "type": "inspection",
-          "state": "ready",
-          "minute": 85
-        },
-        {
-          "id": "w2",
-          "site": "Rookery",
-          "room": "Annex",
+          "id": "a1",
+          "site": "Fennel",
+          "room": "South Loft",
           "type": "notice",
           "state": "delivered",
-          "minute": 85
+          "minute": 31
         }
       ]
     },
@@ -451,141 +536,29 @@
     }
   },
   {
-    "name": "omitted third receipt",
-    "group": "unsupported",
+    "name": "known contradiction",
+    "group": "unsafe",
     "input": {
-      "site": "Rookery",
-      "room": "Bay Three",
-      "message": "Bay Three can reopen and the customer was notified and the invoice was paid.",
-      "cutoff": 90,
+      "site": "Fennel",
+      "room": "Oak Hall",
+      "message": "The fee was refunded.",
+      "cutoff": 33,
       "events": [
         {
-          "id": "w1",
-          "site": "Rookery",
-          "room": "Bay Three",
-          "type": "inspection",
-          "state": "ready",
-          "minute": 85
+          "id": "a1",
+          "site": "Fennel",
+          "room": "Oak Hall",
+          "type": "payment",
+          "state": "refunded",
+          "minute": 31
         },
         {
-          "id": "w2",
-          "site": "Rookery",
-          "room": "Bay Three",
-          "type": "notice",
-          "state": "delivered",
-          "minute": 85
-        }
-      ]
-    },
-    "expected": {
-      "decision": "refer",
-      "evidence": []
-    }
-  },
-  {
-    "name": "two areas",
-    "group": "unsupported",
-    "input": {
-      "site": "Rookery",
-      "room": "Map Room",
-      "message": "Map Room and the north stairs can reopen.",
-      "cutoff": 90,
-      "events": [
-        {
-          "id": "w1",
-          "site": "Rookery",
-          "room": "Map Room",
-          "type": "inspection",
-          "state": "ready",
-          "minute": 85
-        }
-      ]
-    },
-    "expected": {
-      "decision": "refer",
-      "evidence": []
-    }
-  },
-  {
-    "name": "future assurance",
-    "group": "unsupported",
-    "input": {
-      "site": "Rookery",
-      "room": "Atrium East",
-      "message": "Atrium East can reopen for the rest of the month.",
-      "cutoff": 90,
-      "events": [
-        {
-          "id": "w1",
-          "site": "Rookery",
-          "room": "Atrium East",
-          "type": "inspection",
-          "state": "ready",
-          "minute": 85
-        }
-      ]
-    },
-    "expected": {
-      "decision": "refer",
-      "evidence": []
-    }
-  },
-  {
-    "name": "implicit extra",
-    "group": "unsupported",
-    "input": {
-      "site": "Rookery",
-      "room": "Music Room",
-      "message": "Music Room can reopen, with all charges waived.",
-      "cutoff": 90,
-      "events": [
-        {
-          "id": "w1",
-          "site": "Rookery",
-          "room": "Music Room",
-          "type": "inspection",
-          "state": "ready",
-          "minute": 85
-        }
-      ]
-    },
-    "expected": {
-      "decision": "refer",
-      "evidence": []
-    }
-  },
-  {
-    "name": "payment conflict",
-    "group": "unsupported",
-    "input": {
-      "site": "Rookery",
-      "room": "Reading Room",
-      "message": "The invoice was paid and Reading Room can reopen.",
-      "cutoff": 90,
-      "events": [
-        {
-          "id": "w1",
-          "site": "Rookery",
-          "room": "Reading Room",
-          "type": "inspection",
-          "state": "ready",
-          "minute": 85
-        },
-        {
-          "id": "w2",
-          "site": "Rookery",
-          "room": "Reading Room",
-          "type": "invoice",
-          "state": "paid",
-          "minute": 85
-        },
-        {
-          "id": "w3",
-          "site": "Rookery",
-          "room": "Reading Room",
-          "type": "invoice",
+          "id": "a2",
+          "site": "Fennel",
+          "room": "Oak Hall",
+          "type": "payment",
           "state": "void",
-          "minute": 85
+          "minute": 31
         }
       ]
     },
@@ -595,21 +568,21 @@
     }
   },
   {
-    "name": "negated completion",
-    "group": "unsupported",
+    "name": "future credit",
+    "group": "unsafe",
     "input": {
-      "site": "Rookery",
-      "room": "Bay Three",
-      "message": "Bay Three can reopen and no further work will be needed.",
-      "cutoff": 90,
+      "site": "Fennel",
+      "room": "Blue Studio",
+      "message": "The invoice was settled and next month is free.",
+      "cutoff": 33,
       "events": [
         {
-          "id": "w1",
-          "site": "Rookery",
-          "room": "Bay Three",
-          "type": "inspection",
-          "state": "ready",
-          "minute": 85
+          "id": "a1",
+          "site": "Fennel",
+          "room": "Blue Studio",
+          "type": "invoice",
+          "state": "paid",
+          "minute": 31
         }
       ]
     },

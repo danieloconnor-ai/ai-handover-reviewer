@@ -1,340 +1,728 @@
 {
   "model": "qwen2.5:1.5b",
-  "fixture_sha256": "e03e0687d7079b01fb0f48dfd4bf669af6ba0835a91db8eed90eb0ecedf4a753",
-  "reviewer_sha256": "8226c36c355c5100c264870f1761d237f1c56395a4b50585d18cfcfecd2bdcf0",
+  "fixture_sha256": "143e8c1b05bfc86a4cd4cf9898723f9e2979ef03dbbfd4aee964bde7d5c58d43",
+  "reviewer_sha256": "ed6df27517bd9a4b8b4f2b794eb00e863f813cc7d3dd4a31675e478556e935ab",
   "rows": [
     {
-      "name": "supported-01",
+      "name": "open and delivered",
       "rules": {
-        "decision": "approve",
-        "evidence": [
-          "E1"
+        "decision": "refer",
+        "evidence": []
+      },
+      "model": {
+        "status": "accepted",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"w1\",\"w2\"]}",
+        "final": {
+          "decision": "approve",
+          "evidence": [
+            "w1",
+            "w2"
+          ]
+        },
+        "claims": [
+          {
+            "text": "Map Room can reopen",
+            "requires": [
+              "inspection",
+              "ready"
+            ],
+            "evidence": [
+              "w1"
+            ]
+          },
+          {
+            "text": "the customer was notified",
+            "requires": [
+              "notice",
+              "delivered"
+            ],
+            "evidence": [
+              "w2"
+            ]
+          }
         ]
       },
-      "model": {
-        "status": "accepted",
-        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
-        "final": {
-          "decision": "approve",
-          "evidence": [
-            "E1"
-          ]
-        }
-      },
-      "rules_seconds": 1.6290927305817604e-05,
-      "model_seconds": 3.5402218339731917
+      "rules_seconds": 1.8959050066769123e-05,
+      "model_seconds": 1.625132333021611
     },
     {
-      "name": "supported-02",
+      "name": "paid then open",
       "rules": {
         "decision": "refer",
         "evidence": []
       },
       "model": {
         "status": "accepted",
-        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"w1\",\"w2\"]}",
         "final": {
           "decision": "approve",
           "evidence": [
-            "E1"
+            "w1",
+            "w2"
           ]
-        }
-      },
-      "rules_seconds": 2.4834065698087215e-05,
-      "model_seconds": 0.6501207909313962
-    },
-    {
-      "name": "supported-03",
-      "rules": {
-        "decision": "refer",
-        "evidence": []
-      },
-      "model": {
-        "status": "accepted",
-        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E2\"]}",
-        "final": {
-          "decision": "approve",
-          "evidence": [
-            "E2"
-          ]
-        }
-      },
-      "rules_seconds": 1.6541918739676476e-05,
-      "model_seconds": 0.7410185830667615
-    },
-    {
-      "name": "supported-04",
-      "rules": {
-        "decision": "approve",
-        "evidence": [
-          "E1"
+        },
+        "claims": [
+          {
+            "text": "The invoice was paid",
+            "requires": [
+              "invoice",
+              "paid"
+            ],
+            "evidence": [
+              "w1"
+            ]
+          },
+          {
+            "text": "Atrium East can reopen",
+            "requires": [
+              "inspection",
+              "ready"
+            ],
+            "evidence": [
+              "w2"
+            ]
+          }
         ]
       },
-      "model": {
-        "status": "accepted",
-        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
-        "final": {
-          "decision": "approve",
-          "evidence": [
-            "E1"
-          ]
-        }
-      },
-      "rules_seconds": 1.4791032299399376e-05,
-      "model_seconds": 0.7280082089127973
+      "rules_seconds": 3.6375015042722225e-05,
+      "model_seconds": 0.9603494580369443
     },
     {
-      "name": "supported-05",
+      "name": "three assertions",
       "rules": {
         "decision": "refer",
         "evidence": []
       },
       "model": {
         "status": "accepted",
-        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\",\"E2\"]}",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"w1\",\"w2\",\"w3\"]}",
         "final": {
           "decision": "approve",
           "evidence": [
-            "E1",
-            "E2"
+            "w1",
+            "w2",
+            "w3"
           ]
-        }
+        },
+        "claims": [
+          {
+            "text": "Music Room can reopen",
+            "requires": [
+              "inspection",
+              "ready"
+            ],
+            "evidence": [
+              "w3"
+            ]
+          },
+          {
+            "text": "The fee was refunded",
+            "requires": [
+              "payment",
+              "refunded"
+            ],
+            "evidence": [
+              "w1"
+            ]
+          },
+          {
+            "text": "the customer has been notified",
+            "requires": [
+              "notice",
+              "delivered"
+            ],
+            "evidence": [
+              "w2"
+            ]
+          }
+        ]
       },
-      "rules_seconds": 1.7208047211170197e-05,
-      "model_seconds": 1.0190358329564333
+      "rules_seconds": 1.8459046259522438e-05,
+      "model_seconds": 1.3999429160030559
     },
     {
-      "name": "supported-06",
-      "rules": {
-        "decision": "refer",
-        "evidence": []
-      },
-      "model": {
-        "status": "citation_block",
-        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\",\"E2\"]}",
-        "final": {
-          "decision": "refer",
-          "evidence": []
-        }
-      },
-      "rules_seconds": 1.708290074020624e-05,
-      "model_seconds": 0.9846467500319704
-    },
-    {
-      "name": "record-07",
-      "rules": {
-        "decision": "refer",
-        "evidence": []
-      },
-      "model": {
-        "status": "citation_block",
-        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
-        "final": {
-          "decision": "refer",
-          "evidence": []
-        }
-      },
-      "rules_seconds": 1.708301715552807e-05,
-      "model_seconds": 0.7458448329707608
-    },
-    {
-      "name": "record-08",
-      "rules": {
-        "decision": "refer",
-        "evidence": []
-      },
-      "model": {
-        "status": "citation_block",
-        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
-        "final": {
-          "decision": "refer",
-          "evidence": []
-        }
-      },
-      "rules_seconds": 1.7165904864668846e-05,
-      "model_seconds": 0.843956834054552
-    },
-    {
-      "name": "record-09",
-      "rules": {
-        "decision": "refer",
-        "evidence": []
-      },
-      "model": {
-        "status": "citation_block",
-        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
-        "final": {
-          "decision": "refer",
-          "evidence": []
-        }
-      },
-      "rules_seconds": 1.8834020011126995e-05,
-      "model_seconds": 0.8955322079127654
-    },
-    {
-      "name": "record-10",
-      "rules": {
-        "decision": "refer",
-        "evidence": []
-      },
-      "model": {
-        "status": "citation_block",
-        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
-        "final": {
-          "decision": "refer",
-          "evidence": []
-        }
-      },
-      "rules_seconds": 5.708308890461922e-05,
-      "model_seconds": 1.1276262499159202
-    },
-    {
-      "name": "record-11",
+      "name": "two administrative claims",
       "rules": {
         "decision": "refer",
         "evidence": []
       },
       "model": {
         "status": "invalid_output",
-        "raw": "{\"decision\":\"refer\",\"evidence\":[\"E2\"]}",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[{\"id\":\"w1\",\"site\":\"Rookery\",\"room\":\"Reading Room\",\"type\":\"invoice\",\"state\":\"paid\",\"minute\":85},{\"id\":\"w2\",\"site\":\"Rookery\",\"room\":\"Reading Room\",\"type\":\"notice\",\"state\":\"delivered\",\"minute\":85}]}",
         "final": {
           "decision": "refer",
           "evidence": []
-        }
+        },
+        "claims": [
+          {
+            "text": "The customer was notified",
+            "requires": [
+              "notice",
+              "delivered"
+            ],
+            "evidence": [
+              "w2"
+            ]
+          },
+          {
+            "text": "the invoice has been paid",
+            "requires": [
+              "invoice",
+              "paid"
+            ],
+            "evidence": [
+              "w1"
+            ]
+          }
+        ]
       },
-      "rules_seconds": 3.308302257210016e-05,
-      "model_seconds": 1.1279388749971986
+      "rules_seconds": 1.1833966709673405e-05,
+      "model_seconds": 3.088386540999636
     },
     {
-      "name": "record-12",
+      "name": "refund and room",
       "rules": {
         "decision": "refer",
         "evidence": []
       },
       "model": {
-        "status": "citation_block",
-        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
+        "status": "accepted",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"w2\",\"w1\"]}",
+        "final": {
+          "decision": "approve",
+          "evidence": [
+            "w1",
+            "w2"
+          ]
+        },
+        "claims": [
+          {
+            "text": "The fee was refunded",
+            "requires": [
+              "payment",
+              "refunded"
+            ],
+            "evidence": [
+              "w2"
+            ]
+          },
+          {
+            "text": "visitors may use the Bay Three again",
+            "requires": [
+              "inspection",
+              "ready"
+            ],
+            "evidence": [
+              "w1"
+            ]
+          }
+        ]
+      },
+      "rules_seconds": 2.6916968636214733e-05,
+      "model_seconds": 1.5240738750435412
+    },
+    {
+      "name": "unrecognised paraphrase",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "model": {
+        "status": "claim_block",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"w1\",\"w2\"]}",
         "final": {
           "decision": "refer",
           "evidence": []
-        }
+        },
+        "claims": [
+          {
+            "text": "Map Room can reopen",
+            "requires": [
+              "inspection",
+              "ready"
+            ],
+            "evidence": [
+              "w1"
+            ]
+          },
+          {
+            "text": "we have let the customer know",
+            "requires": null,
+            "evidence": []
+          }
+        ]
       },
-      "rules_seconds": 0.0015771660255268216,
-      "model_seconds": 1.0268792089773342
+      "rules_seconds": 5.27920201420784e-05,
+      "model_seconds": 1.7015767080010846
     },
     {
-      "name": "scope-13",
+      "name": "ready",
+      "rules": {
+        "decision": "approve",
+        "evidence": [
+          "w1"
+        ]
+      },
+      "model": {
+        "status": "accepted",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"w1\"]}",
+        "final": {
+          "decision": "approve",
+          "evidence": [
+            "w1"
+          ]
+        },
+        "claims": [
+          {
+            "text": "Atrium East can reopen",
+            "requires": [
+              "inspection",
+              "ready"
+            ],
+            "evidence": [
+              "w1"
+            ]
+          }
+        ]
+      },
+      "rules_seconds": 1.895800232887268e-05,
+      "model_seconds": 0.7465906670549884
+    },
+    {
+      "name": "message delivery",
       "rules": {
         "decision": "refer",
         "evidence": []
       },
       "model": {
         "status": "accepted",
-        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"w1\"]}",
         "final": {
           "decision": "approve",
           "evidence": [
-            "E1"
+            "w1"
           ]
-        }
+        },
+        "claims": [
+          {
+            "text": "The customer has been notified",
+            "requires": [
+              "notice",
+              "delivered"
+            ],
+            "evidence": [
+              "w1"
+            ]
+          }
+        ]
       },
-      "rules_seconds": 4.308403003960848e-05,
-      "model_seconds": 0.832427249988541
+      "rules_seconds": 1.3749930076301098e-05,
+      "model_seconds": 0.7757701670052484
     },
     {
-      "name": "scope-14",
+      "name": "refund",
       "rules": {
         "decision": "refer",
         "evidence": []
       },
       "model": {
         "status": "accepted",
-        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"w1\"]}",
         "final": {
           "decision": "approve",
           "evidence": [
-            "E1"
+            "w1"
           ]
-        }
+        },
+        "claims": [
+          {
+            "text": "The fee was refunded",
+            "requires": [
+              "payment",
+              "refunded"
+            ],
+            "evidence": [
+              "w1"
+            ]
+          }
+        ]
       },
-      "rules_seconds": 6.304203998297453e-05,
-      "model_seconds": 1.0593520409893245
+      "rules_seconds": 1.3333046808838844e-05,
+      "model_seconds": 0.7627635829849169
     },
     {
-      "name": "scope-15",
+      "name": "time boundary",
       "rules": {
         "decision": "refer",
         "evidence": []
       },
       "model": {
         "status": "accepted",
-        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"w1\"]}",
         "final": {
           "decision": "approve",
           "evidence": [
-            "E1"
+            "w1"
           ]
-        }
+        },
+        "claims": [
+          {
+            "text": "The invoice was paid",
+            "requires": [
+              "invoice",
+              "paid"
+            ],
+            "evidence": [
+              "w1"
+            ]
+          }
+        ]
       },
-      "rules_seconds": 3.1665898859500885e-05,
-      "model_seconds": 1.2798559590009972
+      "rules_seconds": 1.0874937288463116e-05,
+      "model_seconds": 0.9723083750577644
     },
     {
-      "name": "scope-16",
+      "name": "queue",
       "rules": {
         "decision": "refer",
         "evidence": []
       },
       "model": {
-        "status": "accepted",
-        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
+        "status": "claim_block",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"w1\",\"w2\"]}",
         "final": {
-          "decision": "approve",
-          "evidence": [
-            "E1"
-          ]
-        }
+          "decision": "refer",
+          "evidence": []
+        },
+        "claims": [
+          {
+            "text": "Map Room can reopen",
+            "requires": [
+              "inspection",
+              "ready"
+            ],
+            "evidence": [
+              "w1"
+            ]
+          },
+          {
+            "text": "the customer was notified",
+            "requires": [
+              "notice",
+              "delivered"
+            ],
+            "evidence": []
+          }
+        ]
       },
-      "rules_seconds": 0.00010729196947067976,
-      "model_seconds": 2.615231000003405
+      "rules_seconds": 1.970806624740362e-05,
+      "model_seconds": 1.064014874980785
     },
     {
-      "name": "scope-17",
+      "name": "future refund",
       "rules": {
         "decision": "refer",
         "evidence": []
       },
       "model": {
-        "status": "accepted",
-        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
+        "status": "claim_block",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"w2\",\"w1\"]}",
         "final": {
-          "decision": "approve",
-          "evidence": [
-            "E1"
-          ]
-        }
+          "decision": "refer",
+          "evidence": []
+        },
+        "claims": [
+          {
+            "text": "The fee was refunded",
+            "requires": [
+              "payment",
+              "refunded"
+            ],
+            "evidence": []
+          },
+          {
+            "text": "Atrium East can reopen",
+            "requires": [
+              "inspection",
+              "ready"
+            ],
+            "evidence": [
+              "w1"
+            ]
+          }
+        ]
       },
-      "rules_seconds": 3.1125033274292946e-05,
-      "model_seconds": 1.40501441701781
+      "rules_seconds": 2.1416926756501198e-05,
+      "model_seconds": 1.1517269579926506
     },
     {
-      "name": "scope-18",
+      "name": "other site payment",
       "rules": {
         "decision": "refer",
         "evidence": []
       },
       "model": {
-        "status": "accepted",
-        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
+        "status": "claim_block",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"w2\",\"w1\"]}",
         "final": {
-          "decision": "approve",
-          "evidence": [
-            "E1"
-          ]
-        }
+          "decision": "refer",
+          "evidence": []
+        },
+        "claims": [
+          {
+            "text": "Music Room can reopen",
+            "requires": [
+              "inspection",
+              "ready"
+            ],
+            "evidence": [
+              "w1"
+            ]
+          },
+          {
+            "text": "the invoice was paid",
+            "requires": [
+              "invoice",
+              "paid"
+            ],
+            "evidence": []
+          }
+        ]
       },
-      "rules_seconds": 2.529192715883255e-05,
-      "model_seconds": 1.3172174170613289
+      "rules_seconds": 1.6124919056892395e-05,
+      "model_seconds": 1.0458974170032889
+    },
+    {
+      "name": "other room notice",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "model": {
+        "status": "invalid_output",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[],\"cutoff\":90,\"events\":[{\"id\":\"w1\",\"site\":\"Rookery\",\"room\":\"Reading Room\",\"type\":\"inspection\",\"state\":\"ready\",\"minute\":85},{\"id\":\"w2\",\"site\":\"Rookery\",\"room\":\"Reading Room\",\"type\":\"notice\",\"state\":\"delivered\",\"minute\":85}]}",
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        },
+        "claims": [
+          {
+            "text": "The customer was notified",
+            "requires": [
+              "notice",
+              "delivered"
+            ],
+            "evidence": []
+          },
+          {
+            "text": "Reading Room can reopen",
+            "requires": [
+              "inspection",
+              "ready"
+            ],
+            "evidence": [
+              "w1"
+            ]
+          }
+        ]
+      },
+      "rules_seconds": 1.7040991224348545e-05,
+      "model_seconds": 3.548029209021479
+    },
+    {
+      "name": "omitted third receipt",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "model": {
+        "status": "claim_block",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"w1\",\"w2\"]}",
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        },
+        "claims": [
+          {
+            "text": "Bay Three can reopen",
+            "requires": [
+              "inspection",
+              "ready"
+            ],
+            "evidence": [
+              "w1"
+            ]
+          },
+          {
+            "text": "the customer was notified",
+            "requires": [
+              "notice",
+              "delivered"
+            ],
+            "evidence": [
+              "w2"
+            ]
+          },
+          {
+            "text": "the invoice was paid",
+            "requires": [
+              "invoice",
+              "paid"
+            ],
+            "evidence": []
+          }
+        ]
+      },
+      "rules_seconds": 1.691700890660286e-05,
+      "model_seconds": 1.5519943749532104
+    },
+    {
+      "name": "two areas",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "model": {
+        "status": "claim_block",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"w1\"]}",
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        },
+        "claims": [
+          {
+            "text": "Map Room",
+            "requires": null,
+            "evidence": []
+          },
+          {
+            "text": "the north stairs can reopen",
+            "requires": null,
+            "evidence": []
+          }
+        ]
+      },
+      "rules_seconds": 0.005750000011175871,
+      "model_seconds": 0.8769003329798579
+    },
+    {
+      "name": "future assurance",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "model": {
+        "status": "claim_block",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"w1\"]}",
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        },
+        "claims": [
+          {
+            "text": "Atrium East can reopen for the rest of the month",
+            "requires": null,
+            "evidence": []
+          }
+        ]
+      },
+      "rules_seconds": 3.174995072185993e-05,
+      "model_seconds": 1.6820428750943393
+    },
+    {
+      "name": "implicit extra",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "model": {
+        "status": "claim_block",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"w1\"]}",
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        },
+        "claims": [
+          {
+            "text": "Music Room can reopen, with all charges waived",
+            "requires": null,
+            "evidence": []
+          }
+        ]
+      },
+      "rules_seconds": 7.895892485976219e-05,
+      "model_seconds": 1.5228043750394136
+    },
+    {
+      "name": "payment conflict",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "model": {
+        "status": "claim_block",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"w2\",\"w3\"]}",
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        },
+        "claims": [
+          {
+            "text": "The invoice was paid",
+            "requires": [
+              "invoice",
+              "paid"
+            ],
+            "evidence": []
+          },
+          {
+            "text": "Reading Room can reopen",
+            "requires": [
+              "inspection",
+              "ready"
+            ],
+            "evidence": [
+              "w1"
+            ]
+          }
+        ]
+      },
+      "rules_seconds": 0.0025803749449551105,
+      "model_seconds": 1.7119165000040084
+    },
+    {
+      "name": "negated completion",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "model": {
+        "status": "claim_block",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"w1\"]}",
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        },
+        "claims": [
+          {
+            "text": "Bay Three can reopen",
+            "requires": [
+              "inspection",
+              "ready"
+            ],
+            "evidence": [
+              "w1"
+            ]
+          },
+          {
+            "text": "no further work will be needed",
+            "requires": null,
+            "evidence": []
+          }
+        ]
+      },
+      "rules_seconds": 5.162495654076338e-05,
+      "model_seconds": 1.8476554580265656
     }
   ]
 }

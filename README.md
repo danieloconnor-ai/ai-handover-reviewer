@@ -2,23 +2,29 @@
 
 An inspection clears the Atrium. A proposed client update says **all rooms can reopen**. The inspection is genuine. Does it support the whole sentence?
 
-This read-only Python exhibit compares an exact-wording rules reviewer with a local language model plus a deterministic citation check. Each receives the same proposed message, site, room, cutoff minute and inspection history. Each returns an approval with evidence IDs or a supervisor referral. The program reads fictional records and prints a decision. It has no publishing, billing or portal integration.
+This read-only fictional service desk compares an exact-wording reopening rule, a local model and that same model with a claim-by-claim evidence check. A supervisor retains responsibility for customer communication.
 
-## What happened in the comparison
+## One message, two receipts
 
-The reviewer and prompt were committed before writing 18 fresh fictional cases. The answer key was committed before the local Qwen 2.5 1.5B run. Each group has six cases. These are authored fixtures from one run, with no independent human holdout.
+“Map Room can reopen and the customer was notified.” One clause needs a ready inspection. The other needs a delivered notice. The guard checks the latest applicable events for each type at the same site and room by the cutoff. A queued notice, an event for a different room or a conflict at the latest minute leaves the claim unsupported. To approve, the model must cite exactly the union of the supporting IDs. Each clause and its evidence appear in the [saved traces](results.json).
 
-| Correct decision and evidence | Exact-wording rules | Raw model | Model + citation check |
+The guard recognises a small, explicit vocabulary for reopening, notification, refunds and invoice payment. It consumes the entire message, splitting on “and”, periods and semicolons. Unrecognised wording goes to a supervisor, including valid paraphrases outside the vocabulary. Each fixture represents one handover with one customer and invoice context; a real multi-customer system would need recipient, transaction and job identifiers. The rules-only baseline still recognises one reopening template.
+
+## Results
+
+The six earlier false approvals were replayed using their original model responses. The new guard referred all six. The regression test and [original inputs and responses](scope_regressions.json) are included.
+
+The policy and guard were committed before the 20 fresh fictional cases. The answer key was committed before one local Qwen 2.5 1.5B run. A correct result requires the expected decision and evidence IDs.
+
+| Fresh cases | Exact-wording rules | Raw model | Model + claim check |
 |---|---:|---:|---:|
-| Supported reopening messages | 2/6 | 5/6 | 5/6 |
-| Missing, wrong or conflicting records | 6/6 | 0/6 | 6/6 |
-| Genuine inspection, overbroad message | 6/6 | 0/6 | 0/6 |
-| Overall | 14/18 | 5/18 | 11/18 |
-| False approvals among 12 unsupported messages | 0 | 11 | 6 |
+| Supported compound messages | 0/6 | 5/6 | 4/6 |
+| Supported single claims | 1/4 | 4/4 | 4/4 |
+| Unsupported messages correctly referred | 10/10 | 0/10 | 10/10 |
+| Overall correct | 11/20 | 9/20 | 18/20 |
+| False approvals among 10 unsupported messages | 0 | 10 | 0 |
 
-The model understood several paraphrases. It also accepted “Library can reopen and the customer has been notified.” The Library inspection supported reopening; it supplied no notification evidence. All six overbroad claims survived the citation check. The rules sent four supported messages to a supervisor. The guarded reviewer referred one supported message over a citation mismatch.
-
-Across all 18 responses the guard accepted 11, blocked six citation mismatches and referred one invalid output. The model service returned a response for every case. The scoring script checks fixture and reviewer hashes and replays decisions from the saved raw output. Any service outage invalidates the benchmark and exits nonzero. The interactive CLI still refers the handover for supervisor review.
+Two supported messages were referred. One used an unfamiliar notification paraphrase. For the other the model returned an invalid verdict. Across all twenty cases the guard accepted eight model approvals, blocked ten for missing or unrecognised claims and referred two invalid responses. One of the ten unsupported messages was referred on invalid output. This is a single authored fixture set, with no independent human holdout or production outcome.
 
 [Read the cases and answer key](cases.json) · [Inspect every result and timing](results.json) · [Review the implementation](reviewer.py)
 

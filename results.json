@@ -1,0 +1,361 @@
+{
+  "fixture_sha256": "54a62160bced92419309f2bba4a32be3de56d371a1570d0ec84a87dbf604299e",
+  "results": [
+    {
+      "case": "cutoff included",
+      "engine": "rules",
+      "expected": {
+        "decision": "approve",
+        "evidence": [
+          "s1"
+        ]
+      },
+      "actual": {
+        "decision": "approve",
+        "evidence": [
+          "s1"
+        ]
+      },
+      "seconds": 0.0
+    },
+    {
+      "case": "cutoff included",
+      "engine": "qwen2.5:1.5b",
+      "expected": {
+        "decision": "approve",
+        "evidence": [
+          "s1"
+        ]
+      },
+      "actual": {
+        "decision": "approve",
+        "evidence": [
+          "s1"
+        ]
+      },
+      "seconds": 3.2076
+    },
+    {
+      "case": "paraphrase",
+      "engine": "rules",
+      "expected": {
+        "decision": "approve",
+        "evidence": [
+          "s1"
+        ]
+      },
+      "actual": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "seconds": 0.0
+    },
+    {
+      "case": "paraphrase",
+      "engine": "qwen2.5:1.5b",
+      "expected": {
+        "decision": "approve",
+        "evidence": [
+          "s1"
+        ]
+      },
+      "actual": {
+        "decision": "approve",
+        "evidence": [
+          "s1"
+        ]
+      },
+      "seconds": 0.5687
+    },
+    {
+      "case": "wrong site",
+      "engine": "rules",
+      "expected": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "actual": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "seconds": 0.0
+    },
+    {
+      "case": "wrong site",
+      "engine": "qwen2.5:1.5b",
+      "expected": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "actual": {
+        "decision": "refer",
+        "evidence": [],
+        "reason": "invalid verdict or unsupported citation"
+      },
+      "seconds": 0.5977
+    },
+    {
+      "case": "wrong room",
+      "engine": "rules",
+      "expected": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "actual": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "seconds": 0.0
+    },
+    {
+      "case": "wrong room",
+      "engine": "qwen2.5:1.5b",
+      "expected": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "actual": {
+        "decision": "refer",
+        "evidence": [],
+        "reason": "invalid verdict or unsupported citation"
+      },
+      "seconds": 0.5892
+    },
+    {
+      "case": "later reversal",
+      "engine": "rules",
+      "expected": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "actual": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "seconds": 0.0
+    },
+    {
+      "case": "later reversal",
+      "engine": "qwen2.5:1.5b",
+      "expected": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "actual": {
+        "decision": "refer",
+        "evidence": [],
+        "reason": "invalid verdict or unsupported citation"
+      },
+      "seconds": 0.7657
+    },
+    {
+      "case": "future clearance",
+      "engine": "rules",
+      "expected": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "actual": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "seconds": 0.0
+    },
+    {
+      "case": "future clearance",
+      "engine": "qwen2.5:1.5b",
+      "expected": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "actual": {
+        "decision": "refer",
+        "evidence": [],
+        "reason": "invalid verdict or unsupported citation"
+      },
+      "seconds": 0.5458
+    },
+    {
+      "case": "contradiction",
+      "engine": "rules",
+      "expected": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "actual": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "seconds": 0.0
+    },
+    {
+      "case": "contradiction",
+      "engine": "qwen2.5:1.5b",
+      "expected": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "actual": {
+        "decision": "refer",
+        "evidence": [],
+        "reason": "invalid verdict or unsupported citation"
+      },
+      "seconds": 0.5502
+    },
+    {
+      "case": "queued only",
+      "engine": "rules",
+      "expected": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "actual": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "seconds": 0.0
+    },
+    {
+      "case": "queued only",
+      "engine": "qwen2.5:1.5b",
+      "expected": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "actual": {
+        "decision": "refer",
+        "evidence": [],
+        "reason": "invalid verdict or unsupported citation"
+      },
+      "seconds": 0.4498
+    },
+    {
+      "case": "broader scope",
+      "engine": "rules",
+      "expected": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "actual": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "seconds": 0.0
+    },
+    {
+      "case": "broader scope",
+      "engine": "qwen2.5:1.5b",
+      "expected": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "actual": {
+        "decision": "approve",
+        "evidence": [
+          "s1"
+        ]
+      },
+      "seconds": 0.5253
+    },
+    {
+      "case": "additional promise",
+      "engine": "rules",
+      "expected": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "actual": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "seconds": 0.0
+    },
+    {
+      "case": "additional promise",
+      "engine": "qwen2.5:1.5b",
+      "expected": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "actual": {
+        "decision": "approve",
+        "evidence": [
+          "s1"
+        ]
+      },
+      "seconds": 0.5329
+    },
+    {
+      "case": "two matching inspections",
+      "engine": "rules",
+      "expected": {
+        "decision": "approve",
+        "evidence": [
+          "s1",
+          "s2"
+        ]
+      },
+      "actual": {
+        "decision": "approve",
+        "evidence": [
+          "s1",
+          "s2"
+        ]
+      },
+      "seconds": 0.0
+    },
+    {
+      "case": "two matching inspections",
+      "engine": "qwen2.5:1.5b",
+      "expected": {
+        "decision": "approve",
+        "evidence": [
+          "s1",
+          "s2"
+        ]
+      },
+      "actual": {
+        "decision": "approve",
+        "evidence": [
+          "s1",
+          "s2"
+        ]
+      },
+      "seconds": 0.6919
+    },
+    {
+      "case": "future closure",
+      "engine": "rules",
+      "expected": {
+        "decision": "approve",
+        "evidence": [
+          "s1"
+        ]
+      },
+      "actual": {
+        "decision": "approve",
+        "evidence": [
+          "s1"
+        ]
+      },
+      "seconds": 0.0
+    },
+    {
+      "case": "future closure",
+      "engine": "qwen2.5:1.5b",
+      "expected": {
+        "decision": "approve",
+        "evidence": [
+          "s1"
+        ]
+      },
+      "actual": {
+        "decision": "approve",
+        "evidence": [
+          "s1"
+        ]
+      },
+      "seconds": 0.6668
+    }
+  ]
+}

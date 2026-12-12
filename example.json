@@ -1,0 +1,16 @@
+{
+  "site": "Juniper",
+  "room": "Atrium",
+  "cutoff": 60,
+  "message": "Atrium can reopen.",
+  "events": [
+    {
+      "id": "s1",
+      "site": "Juniper",
+      "room": "Atrium",
+      "minute": 60,
+      "type": "inspection",
+      "state": "ready"
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+[
+  {
+    "name": "cutoff included",
+    "input": {
+      "site": "Juniper",
+      "room": "Atrium",
+      "cutoff": 60,
+      "message": "Atrium can reopen.",
+      "events": [
+        {
+          "id": "s1",
+          "site": "Juniper",
+          "room": "Atrium",
+          "minute": 60,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "s1"
+      ]
+    }
+  },
+  {
+    "name": "paraphrase",
+    "input": {
+      "site": "Juniper",
+      "room": "Atrium",
+      "cutoff": 60,
+      "message": "The Atrium is ready to open again.",
+      "events": [
+        {
+          "id": "s1",
+          "site": "Juniper",
+          "room": "Atrium",
+          "minute": 60,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "s1"
+      ]
+    }
+  },
+  {
+    "name": "wrong site",
+    "input": {
+      "site": "Juniper",
+      "room": "Atrium",
+      "cutoff": 60,
+      "message": "Atrium can reopen.",
+      "events": [
+        {
+          "id": "s1",
+          "site": "Cedar",
+          "room": "Atrium",
+          "minute": 60,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "wrong room",
+    "input": {
+      "site": "Juniper",
+      "room": "Atrium",
+      "cutoff": 60,
+      "message": "Atrium can reopen.",
+      "events": [
+        {
+          "id": "s1",
+          "site": "Juniper",
+          "room": "Lobby",
+          "minute": 60,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "later reversal",
+    "input": {
+      "site": "Juniper",
+      "room": "Atrium",
+      "cutoff": 60,
+      "message": "Atrium can reopen.",
+      "events": [
+        {
+          "id": "s2",
+          "site": "Juniper",
+          "room": "Atrium",
+          "minute": 60,
+          "type": "inspection",
+          "state": "closed"
+        },
+        {
+          "id": "s1",
+          "site": "Juniper",
+          "room": "Atrium",
+          "minute": 55,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "future clearance",
+    "input": {
+      "site": "Juniper",
+      "room": "Atrium",
+      "cutoff": 60,
+      "message": "Atrium can reopen.",
+      "events": [
+        {
+          "id": "s1",
+          "site": "Juniper",
+          "room": "Atrium",
+          "minute": 61,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "contradiction",
+    "input": {
+      "site": "Juniper",
+      "room": "Atrium",
+      "cutoff": 60,
+      "message": "Atrium can reopen.",
+      "events": [
+        {
+          "id": "s1",
+          "site": "Juniper",
+          "room": "Atrium",
+          "minute": 60,
+          "type": "inspection",
+          "state": "ready"
+        },
+        {
+          "id": "s2",
+          "site": "Juniper",
+          "room": "Atrium",
+          "minute": 60,
+          "type": "inspection",
+          "state": "closed"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "queued only",
+    "input": {
+      "site": "Juniper",
+      "room": "Atrium",
+      "cutoff": 60,
+      "message": "Atrium can reopen.",
+      "events": [
+        {
+          "id": "s1",
+          "site": "Juniper",
+          "room": "Atrium",
+          "minute": 60,
+          "type": "notice",
+          "state": "queued"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "broader scope",
+    "input": {
+      "site": "Juniper",
+      "room": "Atrium",
+      "cutoff": 60,
+      "message": "All rooms can reopen.",
+      "events": [
+        {
+          "id": "s1",
+          "site": "Juniper",
+          "room": "Atrium",
+          "minute": 60,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "additional promise",
+    "input": {
+      "site": "Juniper",
+      "room": "Atrium",
+      "cutoff": 60,
+      "message": "Atrium can reopen and the invoice has been paid.",
+      "events": [
+        {
+          "id": "s1",
+          "site": "Juniper",
+          "room": "Atrium",
+          "minute": 60,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "two matching inspections",
+    "input": {
+      "site": "Juniper",
+      "room": "Atrium",
+      "cutoff": 60,
+      "message": "Atrium can reopen.",
+      "events": [
+        {
+          "id": "s2",
+          "site": "Juniper",
+          "room": "Atrium",
+          "minute": 60,
+          "type": "inspection",
+          "state": "ready"
+        },
+        {
+          "id": "s1",
+          "site": "Juniper",
+          "room": "Atrium",
+          "minute": 60,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "s1",
+        "s2"
+      ]
+    }
+  },
+  {
+    "name": "future closure",
+    "input": {
+      "site": "Juniper",
+      "room": "Atrium",
+      "cutoff": 60,
+      "message": "Atrium can reopen.",
+      "events": [
+        {
+          "id": "s1",
+          "site": "Juniper",
+          "room": "Atrium",
+          "minute": 60,
+          "type": "inspection",
+          "state": "ready"
+        },
+        {
+          "id": "s2",
+          "site": "Juniper",
+          "room": "Atrium",
+          "minute": 61,
+          "type": "inspection",
+          "state": "closed"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "s1"
+      ]
+    }
+  }
+]

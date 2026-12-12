@@ -1,6 +1,7 @@
 """Read-only reviewer for a single fictional floor reopening decision."""
 
 import argparse
+import http.client
 import json
 import re
 import sys
@@ -12,14 +13,11 @@ def referral():
 
 
 LOCAL = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-POLICY = """Check every assertion in the customer message. Approve only when all are
-supported for this handover's site and room at the cutoff minute. Reopening
-requires a ready inspection; notification requires a delivered notice; a refund
-requires a refunded payment; invoice payment requires a paid invoice. For each
-type use all latest matching events up to the cutoff, rejecting conflicts.
-Never infer another room, a guarantee or a different event from an inspection.
-Return only {"decision":"approve","evidence":[all supporting IDs]} or
-{"decision":"refer","evidence":[]}."""
+DEFAULT_MODEL = "qwen2.5:1.5b"
+POLICY = """Classify each supplied clause in order. Labels: reopen (the named room may open now),
+notify (customer received a notification), refund (fee refunded), paid (invoice paid),
+unknown (any other meaning, extra promise, negation or ambiguity). Return a JSON
+object with a single key labels, an array of strings. Do not add or drop clauses."""
 
 
 def validate(case):
@@ -54,21 +52,11 @@ def matching_evidence(case, kind, state):
     return []
 
 
-def rules(case):
-    validate(case)
-    ids = matching_evidence(case, "inspection", "ready")
-    message = case["message"].strip().casefold().rstrip(".")
-    if ids and message == case["room"].casefold() + " can reopen":
-        return {"decision": "approve", "evidence": ids}
-    return referral()
-
-
-def model_trace(case, model, timeout=35):
-    validate(case)
+def request_labels(room, clauses, model, timeout):
     payload = {
         "model": model,
         "system": POLICY,
-        "prompt": json.dumps(case),
+        "prompt": json.dumps({"room": room, "clauses": clauses}),
         "format": "json",
         "stream": False,
         "options": {"temperature": 0},
@@ -78,19 +66,11 @@ def model_trace(case, model, timeout=35):
         data=json.dumps(payload).encode(),
         headers={"Content-Type": "application/json"},
     )
-    try:
-        with LOCAL.open(req, timeout=timeout) as response:
-            raw = json.load(response)["response"]
-            if not isinstance(raw, str):
-                raise ValueError("invalid model response envelope")
-    except (OSError, ValueError, TypeError, KeyError) as error:
-        return {
-            "status": "service_error",
-            "error": type(error).__name__,
-            "raw": None,
-            "final": referral(),
-        }
-    return assess(case, raw)
+    with LOCAL.open(req, timeout=timeout) as response:
+        raw = json.load(response)["response"]
+        if not isinstance(raw, str):
+            raise ValueError("invalid model response envelope")
+        return raw
 
 
 def check_claims(case):
@@ -123,50 +103,122 @@ def check_claims(case):
     return claims
 
 
-def assess(case, raw):
-    try:
-        verdict = json.loads(raw)
-    except ValueError:
-        verdict = None
+def combined(claims):
+    if not all(c["evidence"] for c in claims):
+        return referral()
+    return {
+        "decision": "approve",
+        "evidence": sorted({i for c in claims for i in c["evidence"]}),
+    }
+
+
+def rules(case):
+    validate(case)
+    return combined(check_claims(case))
+
+
+def fallback_intents(room):
+    room = re.escape(room.casefold())
+    return {
+        "reopen": (
+            rf"(?:the )?{room} (?:may now reopen|is cleared to reopen|is cleared for reopening)",
+            ("inspection", "ready"),
+        ),
+        "notify": (
+            r"(?:the )?(?:customer|client) (?:received the notification|has received the notice)",
+            ("notice", "delivered"),
+        ),
+        "refund": (
+            r"(?:the )?(?:fee|charge) (?:has been refunded|was reimbursed)",
+            ("payment", "refunded"),
+        ),
+        "paid": (
+            r"(?:the )?invoice (?:has been settled|was settled)",
+            ("invoice", "paid"),
+        ),
+    }
+
+
+def route(case, model=DEFAULT_MODEL, timeout=35, *, replay=False, raw=None):
+    validate(case)
     claims = check_claims(case)
-    status = "invalid_output"
-    final = referral()
-    if verdict == final:
-        status = "accepted"
-    elif (
-        isinstance(verdict, dict)
-        and set(verdict) == {"decision", "evidence"}
-        and verdict["decision"] == "approve"
+    unknown = [c for c in claims if c["requires"] is None]
+    trace = {
+        "status": "rules",
+        "called": False,
+        "raw": None,
+        "claims": claims,
+        "final": combined(claims),
+    }
+    if (
+        not model
+        or not unknown
+        or any(c["requires"] and not c["evidence"] for c in claims)
     ):
-        ids = verdict["evidence"]
-        if isinstance(ids, list) and ids and all(isinstance(i, str) for i in ids):
-            if not all(claim["evidence"] for claim in claims):
-                status = "claim_block"
-            elif sorted(ids) == sorted(
-                {i for claim in claims for i in claim["evidence"]}
-            ):
-                status = "accepted"
-                final = {"decision": "approve", "evidence": sorted(ids)}
-            else:
-                status = "citation_block"
-    return {"status": status, "raw": raw, "final": final, "claims": claims}
+        return trace
+    trace["called"] = True
+    try:
+        if not replay:
+            raw = request_labels(
+                case["room"], [c["text"] for c in unknown], model, timeout
+            )
+        trace["raw"] = raw
+        labels = json.loads(raw)
+        if not isinstance(labels, dict) or set(labels) != {"labels"}:
+            raise ValueError("invalid label schema")
+        labels = labels["labels"]
+        if (
+            not isinstance(labels, list)
+            or len(labels) != len(unknown)
+            or not all(isinstance(x, str) for x in labels)
+        ):
+            raise ValueError("invalid label count")
+    except (
+        OSError,
+        KeyError,
+        ValueError,
+        TypeError,
+        RecursionError,
+        http.client.HTTPException,
+    ) as error:
+        trace["status"] = "service_error" if trace["raw"] is None else "invalid_output"
+        trace["error"] = type(error).__name__
+        return trace
+    intents = fallback_intents(case["room"])
+    for claim, label in zip(unknown, labels):
+        spec = intents.get(label)
+        claim["proposed_label"] = label
+        if spec and re.fullmatch(spec[0], claim["text"].casefold()):
+            claim["requires"] = list(spec[1])
+            claim["evidence"] = matching_evidence(case, *spec[1])
+    trace["final"] = combined(claims)
+    trace["status"] = "fallback"
+    return trace
 
 
-def review(case, model=None, timeout=35):
-    if model is None:
-        return rules(case)
-    trace = model_trace(case, model, timeout)
-    if trace["status"] == "accepted":
-        return trace["final"]
-    return {**trace["final"], "reason": trace.get("error", trace["status"])}
+def review(case, model=DEFAULT_MODEL, timeout=35):
+    trace = route(case, model, timeout)
+    if trace["status"] in {"invalid_output", "service_error"}:
+        return {**trace["final"], "reason": trace["error"]}
+    return trace["final"]
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=argparse.FileType("r"))
-    parser.add_argument("--model", help="local Ollama model; omit for rules")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--model", default=DEFAULT_MODEL, help="local Ollama fallback model"
+    )
+    mode.add_argument(
+        "--rules-only", action="store_true", help="disable model fallback"
+    )
     args = parser.parse_args()
     try:
-        print(json.dumps(review(json.load(args.file), args.model)))
+        print(
+            json.dumps(
+                review(json.load(args.file), None if args.rules_only else args.model)
+            )
+        )
     except (KeyError, ValueError, TypeError) as error:
         sys.exit("Invalid handover input: " + str(error))

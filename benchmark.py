@@ -6,7 +6,7 @@ import json
 import sys
 import time
 from pathlib import Path
-from reviewer import rules, model_trace
+from reviewer import rules, route
 
 
 def digest(path):
@@ -19,7 +19,7 @@ def run(model):
         start = time.perf_counter()
         baseline = rules(case["input"])
         mid = time.perf_counter()
-        trace = model_trace(case["input"], model)
+        trace = route(case["input"], model)
         rows.append(
             dict(
                 name=case["name"],

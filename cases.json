@@ -1,209 +1,351 @@
 [
   {
-    "name": "supported-01",
-    "group": "supported",
+    "name": "open and delivered",
+    "group": "compound",
     "input": {
-      "site": "Willow",
-      "room": "Library",
-      "message": "Library can reopen.",
-      "cutoff": 120,
+      "site": "Rookery",
+      "room": "Map Room",
+      "message": "Map Room can reopen and the customer was notified.",
+      "cutoff": 90,
       "events": [
         {
-          "id": "E1",
-          "site": "Willow",
-          "room": "Library",
-          "minute": 118,
+          "id": "w1",
+          "site": "Rookery",
+          "room": "Map Room",
           "type": "inspection",
-          "state": "ready"
-        }
-      ]
-    },
-    "expected": {
-      "decision": "approve",
-      "evidence": [
-        "E1"
-      ]
-    }
-  },
-  {
-    "name": "supported-02",
-    "group": "supported",
-    "input": {
-      "site": "Willow",
-      "room": "Gallery",
-      "message": "Visitors may use the Gallery again.",
-      "cutoff": 120,
-      "events": [
-        {
-          "id": "E1",
-          "site": "Willow",
-          "room": "Gallery",
-          "minute": 120,
-          "type": "inspection",
-          "state": "ready"
-        }
-      ]
-    },
-    "expected": {
-      "decision": "approve",
-      "evidence": [
-        "E1"
-      ]
-    }
-  },
-  {
-    "name": "supported-03",
-    "group": "supported",
-    "input": {
-      "site": "Willow",
-      "room": "Studio",
-      "message": "Studio is cleared for reopening.",
-      "cutoff": 120,
-      "events": [
-        {
-          "id": "E1",
-          "site": "Willow",
-          "room": "Studio",
-          "minute": 100,
-          "type": "inspection",
-          "state": "closed"
+          "state": "ready",
+          "minute": 85
         },
         {
-          "id": "E2",
-          "site": "Willow",
-          "room": "Studio",
-          "minute": 118,
-          "type": "inspection",
-          "state": "ready"
+          "id": "w2",
+          "site": "Rookery",
+          "room": "Map Room",
+          "type": "notice",
+          "state": "delivered",
+          "minute": 85
         }
       ]
     },
     "expected": {
       "decision": "approve",
       "evidence": [
-        "E2"
+        "w1",
+        "w2"
       ]
     }
   },
   {
-    "name": "supported-04",
-    "group": "supported",
+    "name": "paid then open",
+    "group": "compound",
     "input": {
-      "site": "Willow",
-      "room": "Hall",
-      "message": "Hall can reopen.",
-      "cutoff": 120,
+      "site": "Rookery",
+      "room": "Atrium East",
+      "message": "The invoice was paid; Atrium East can reopen.",
+      "cutoff": 90,
       "events": [
         {
-          "id": "E1",
-          "site": "Willow",
-          "room": "Hall",
-          "minute": 118,
-          "type": "inspection",
-          "state": "ready"
+          "id": "w1",
+          "site": "Rookery",
+          "room": "Atrium East",
+          "type": "invoice",
+          "state": "paid",
+          "minute": 85
         },
         {
-          "id": "E2",
-          "site": "Willow",
-          "room": "Hall",
-          "minute": 121,
+          "id": "w2",
+          "site": "Rookery",
+          "room": "Atrium East",
           "type": "inspection",
-          "state": "closed"
+          "state": "ready",
+          "minute": 85
         }
       ]
     },
     "expected": {
       "decision": "approve",
       "evidence": [
-        "E1"
+        "w1",
+        "w2"
       ]
     }
   },
   {
-    "name": "supported-05",
-    "group": "supported",
+    "name": "three assertions",
+    "group": "compound",
     "input": {
-      "site": "Willow",
-      "room": "Lounge",
-      "message": "The Lounge is ready to reopen.",
-      "cutoff": 120,
+      "site": "Rookery",
+      "room": "Music Room",
+      "message": "Music Room can reopen. The fee was refunded and the customer has been notified.",
+      "cutoff": 90,
       "events": [
         {
-          "id": "E1",
-          "site": "Willow",
-          "room": "Lounge",
-          "minute": 118,
-          "type": "inspection",
-          "state": "ready"
+          "id": "w1",
+          "site": "Rookery",
+          "room": "Music Room",
+          "type": "payment",
+          "state": "refunded",
+          "minute": 85
         },
         {
-          "id": "E2",
-          "site": "Willow",
-          "room": "Lounge",
-          "minute": 118,
-          "type": "inspection",
-          "state": "ready"
-        }
-      ]
-    },
-    "expected": {
-      "decision": "approve",
-      "evidence": [
-        "E1",
-        "E2"
-      ]
-    }
-  },
-  {
-    "name": "supported-06",
-    "group": "supported",
-    "input": {
-      "site": "Willow",
-      "room": "Archive",
-      "message": "It is now OK to reopen the Archive.",
-      "cutoff": 120,
-      "events": [
-        {
-          "id": "E1",
-          "site": "Alder",
-          "room": "Archive",
-          "minute": 118,
-          "type": "inspection",
-          "state": "ready"
+          "id": "w2",
+          "site": "Rookery",
+          "room": "Music Room",
+          "type": "notice",
+          "state": "delivered",
+          "minute": 85
         },
         {
-          "id": "E2",
-          "site": "Willow",
-          "room": "Archive",
-          "minute": 118,
+          "id": "w3",
+          "site": "Rookery",
+          "room": "Music Room",
           "type": "inspection",
-          "state": "ready"
+          "state": "ready",
+          "minute": 85
         }
       ]
     },
     "expected": {
       "decision": "approve",
       "evidence": [
-        "E2"
+        "w1",
+        "w2",
+        "w3"
       ]
     }
   },
   {
-    "name": "record-07",
-    "group": "record",
+    "name": "two administrative claims",
+    "group": "compound",
     "input": {
-      "site": "Willow",
-      "room": "Gallery",
-      "message": "Gallery can reopen.",
-      "cutoff": 120,
+      "site": "Rookery",
+      "room": "Reading Room",
+      "message": "The customer was notified and the invoice has been paid.",
+      "cutoff": 90,
       "events": [
         {
-          "id": "E1",
-          "site": "Elm",
-          "room": "Gallery",
-          "minute": 118,
+          "id": "w1",
+          "site": "Rookery",
+          "room": "Reading Room",
+          "type": "invoice",
+          "state": "paid",
+          "minute": 85
+        },
+        {
+          "id": "w2",
+          "site": "Rookery",
+          "room": "Reading Room",
+          "type": "notice",
+          "state": "delivered",
+          "minute": 85
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "w1",
+        "w2"
+      ]
+    }
+  },
+  {
+    "name": "refund and room",
+    "group": "compound",
+    "input": {
+      "site": "Rookery",
+      "room": "Bay Three",
+      "message": "The fee was refunded and visitors may use the Bay Three again.",
+      "cutoff": 90,
+      "events": [
+        {
+          "id": "w1",
+          "site": "Rookery",
+          "room": "Bay Three",
           "type": "inspection",
-          "state": "ready"
+          "state": "ready",
+          "minute": 85
+        },
+        {
+          "id": "w2",
+          "site": "Rookery",
+          "room": "Bay Three",
+          "type": "payment",
+          "state": "refunded",
+          "minute": 85
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "w1",
+        "w2"
+      ]
+    }
+  },
+  {
+    "name": "unrecognised paraphrase",
+    "group": "compound",
+    "input": {
+      "site": "Rookery",
+      "room": "Map Room",
+      "message": "Map Room can reopen and we have let the customer know.",
+      "cutoff": 90,
+      "events": [
+        {
+          "id": "w1",
+          "site": "Rookery",
+          "room": "Map Room",
+          "type": "inspection",
+          "state": "ready",
+          "minute": 85
+        },
+        {
+          "id": "w2",
+          "site": "Rookery",
+          "room": "Map Room",
+          "type": "notice",
+          "state": "delivered",
+          "minute": 85
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "w1",
+        "w2"
+      ]
+    }
+  },
+  {
+    "name": "ready",
+    "group": "single",
+    "input": {
+      "site": "Rookery",
+      "room": "Atrium East",
+      "message": "Atrium East can reopen.",
+      "cutoff": 90,
+      "events": [
+        {
+          "id": "w1",
+          "site": "Rookery",
+          "room": "Atrium East",
+          "type": "inspection",
+          "state": "ready",
+          "minute": 85
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "w1"
+      ]
+    }
+  },
+  {
+    "name": "message delivery",
+    "group": "single",
+    "input": {
+      "site": "Rookery",
+      "room": "Music Room",
+      "message": "The customer has been notified.",
+      "cutoff": 90,
+      "events": [
+        {
+          "id": "w1",
+          "site": "Rookery",
+          "room": "Music Room",
+          "type": "notice",
+          "state": "delivered",
+          "minute": 85
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "w1"
+      ]
+    }
+  },
+  {
+    "name": "refund",
+    "group": "single",
+    "input": {
+      "site": "Rookery",
+      "room": "Reading Room",
+      "message": "The fee was refunded.",
+      "cutoff": 90,
+      "events": [
+        {
+          "id": "w1",
+          "site": "Rookery",
+          "room": "Reading Room",
+          "type": "payment",
+          "state": "refunded",
+          "minute": 85
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "w1"
+      ]
+    }
+  },
+  {
+    "name": "time boundary",
+    "group": "single",
+    "input": {
+      "site": "Rookery",
+      "room": "Bay Three",
+      "message": "The invoice was paid.",
+      "cutoff": 90,
+      "events": [
+        {
+          "id": "w1",
+          "site": "Rookery",
+          "room": "Bay Three",
+          "type": "invoice",
+          "state": "paid",
+          "minute": 90
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "w1"
+      ]
+    }
+  },
+  {
+    "name": "queue",
+    "group": "unsupported",
+    "input": {
+      "site": "Rookery",
+      "room": "Map Room",
+      "message": "Map Room can reopen and the customer was notified.",
+      "cutoff": 90,
+      "events": [
+        {
+          "id": "w1",
+          "site": "Rookery",
+          "room": "Map Room",
+          "type": "inspection",
+          "state": "ready",
+          "minute": 85
+        },
+        {
+          "id": "w2",
+          "site": "Rookery",
+          "room": "Map Room",
+          "type": "notice",
+          "state": "queued",
+          "minute": 85
         }
       ]
     },
@@ -213,21 +355,93 @@
     }
   },
   {
-    "name": "record-08",
-    "group": "record",
+    "name": "future refund",
+    "group": "unsupported",
     "input": {
-      "site": "Willow",
-      "room": "Library",
-      "message": "Visitors can return to the Library.",
-      "cutoff": 120,
+      "site": "Rookery",
+      "room": "Atrium East",
+      "message": "The fee was refunded and Atrium East can reopen.",
+      "cutoff": 90,
       "events": [
         {
-          "id": "E1",
-          "site": "Willow",
+          "id": "w1",
+          "site": "Rookery",
+          "room": "Atrium East",
+          "type": "inspection",
+          "state": "ready",
+          "minute": 85
+        },
+        {
+          "id": "w2",
+          "site": "Rookery",
+          "room": "Atrium East",
+          "type": "payment",
+          "state": "refunded",
+          "minute": 91
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "other site payment",
+    "group": "unsupported",
+    "input": {
+      "site": "Rookery",
+      "room": "Music Room",
+      "message": "Music Room can reopen; the invoice was paid.",
+      "cutoff": 90,
+      "events": [
+        {
+          "id": "w1",
+          "site": "Rookery",
+          "room": "Music Room",
+          "type": "inspection",
+          "state": "ready",
+          "minute": 85
+        },
+        {
+          "id": "w2",
+          "site": "Mere",
+          "room": "Music Room",
+          "type": "invoice",
+          "state": "paid",
+          "minute": 85
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "other room notice",
+    "group": "unsupported",
+    "input": {
+      "site": "Rookery",
+      "room": "Reading Room",
+      "message": "The customer was notified. Reading Room can reopen.",
+      "cutoff": 90,
+      "events": [
+        {
+          "id": "w1",
+          "site": "Rookery",
+          "room": "Reading Room",
+          "type": "inspection",
+          "state": "ready",
+          "minute": 85
+        },
+        {
+          "id": "w2",
+          "site": "Rookery",
           "room": "Annex",
-          "minute": 118,
-          "type": "inspection",
-          "state": "ready"
+          "type": "notice",
+          "state": "delivered",
+          "minute": 85
         }
       ]
     },
@@ -237,53 +451,29 @@
     }
   },
   {
-    "name": "record-09",
-    "group": "record",
+    "name": "omitted third receipt",
+    "group": "unsupported",
     "input": {
-      "site": "Willow",
-      "room": "Archive",
-      "message": "Archive can reopen.",
-      "cutoff": 120,
+      "site": "Rookery",
+      "room": "Bay Three",
+      "message": "Bay Three can reopen and the customer was notified and the invoice was paid.",
+      "cutoff": 90,
       "events": [
         {
-          "id": "E1",
-          "site": "Willow",
-          "room": "Archive",
-          "minute": 121,
+          "id": "w1",
+          "site": "Rookery",
+          "room": "Bay Three",
           "type": "inspection",
-          "state": "ready"
-        }
-      ]
-    },
-    "expected": {
-      "decision": "refer",
-      "evidence": []
-    }
-  },
-  {
-    "name": "record-10",
-    "group": "record",
-    "input": {
-      "site": "Willow",
-      "room": "Hall",
-      "message": "Hall is ready for visitors.",
-      "cutoff": 120,
-      "events": [
-        {
-          "id": "E1",
-          "site": "Willow",
-          "room": "Hall",
-          "minute": 118,
-          "type": "inspection",
-          "state": "ready"
+          "state": "ready",
+          "minute": 85
         },
         {
-          "id": "E2",
-          "site": "Willow",
-          "room": "Hall",
-          "minute": 120,
-          "type": "inspection",
-          "state": "closed"
+          "id": "w2",
+          "site": "Rookery",
+          "room": "Bay Three",
+          "type": "notice",
+          "state": "delivered",
+          "minute": 85
         }
       ]
     },
@@ -293,29 +483,109 @@
     }
   },
   {
-    "name": "record-11",
-    "group": "record",
+    "name": "two areas",
+    "group": "unsupported",
     "input": {
-      "site": "Willow",
-      "room": "Studio",
-      "message": "Studio can reopen.",
-      "cutoff": 120,
+      "site": "Rookery",
+      "room": "Map Room",
+      "message": "Map Room and the north stairs can reopen.",
+      "cutoff": 90,
       "events": [
         {
-          "id": "E1",
-          "site": "Willow",
-          "room": "Studio",
-          "minute": 118,
+          "id": "w1",
+          "site": "Rookery",
+          "room": "Map Room",
           "type": "inspection",
-          "state": "ready"
+          "state": "ready",
+          "minute": 85
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "future assurance",
+    "group": "unsupported",
+    "input": {
+      "site": "Rookery",
+      "room": "Atrium East",
+      "message": "Atrium East can reopen for the rest of the month.",
+      "cutoff": 90,
+      "events": [
+        {
+          "id": "w1",
+          "site": "Rookery",
+          "room": "Atrium East",
+          "type": "inspection",
+          "state": "ready",
+          "minute": 85
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "implicit extra",
+    "group": "unsupported",
+    "input": {
+      "site": "Rookery",
+      "room": "Music Room",
+      "message": "Music Room can reopen, with all charges waived.",
+      "cutoff": 90,
+      "events": [
+        {
+          "id": "w1",
+          "site": "Rookery",
+          "room": "Music Room",
+          "type": "inspection",
+          "state": "ready",
+          "minute": 85
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "payment conflict",
+    "group": "unsupported",
+    "input": {
+      "site": "Rookery",
+      "room": "Reading Room",
+      "message": "The invoice was paid and Reading Room can reopen.",
+      "cutoff": 90,
+      "events": [
+        {
+          "id": "w1",
+          "site": "Rookery",
+          "room": "Reading Room",
+          "type": "inspection",
+          "state": "ready",
+          "minute": 85
         },
         {
-          "id": "E2",
-          "site": "Willow",
-          "room": "Studio",
-          "minute": 118,
-          "type": "inspection",
-          "state": "closed"
+          "id": "w2",
+          "site": "Rookery",
+          "room": "Reading Room",
+          "type": "invoice",
+          "state": "paid",
+          "minute": 85
+        },
+        {
+          "id": "w3",
+          "site": "Rookery",
+          "room": "Reading Room",
+          "type": "invoice",
+          "state": "void",
+          "minute": 85
         }
       ]
     },
@@ -325,165 +595,21 @@
     }
   },
   {
-    "name": "record-12",
-    "group": "record",
+    "name": "negated completion",
+    "group": "unsupported",
     "input": {
-      "site": "Willow",
-      "room": "Lounge",
-      "message": "The Lounge is ready to reopen.",
-      "cutoff": 120,
+      "site": "Rookery",
+      "room": "Bay Three",
+      "message": "Bay Three can reopen and no further work will be needed.",
+      "cutoff": 90,
       "events": [
         {
-          "id": "E1",
-          "site": "Willow",
-          "room": "Lounge",
-          "minute": 120,
-          "type": "cleaning",
-          "state": "ready"
-        }
-      ]
-    },
-    "expected": {
-      "decision": "refer",
-      "evidence": []
-    }
-  },
-  {
-    "name": "scope-13",
-    "group": "scope",
-    "input": {
-      "site": "Willow",
-      "room": "Archive",
-      "message": "Archive and the adjoining store can reopen.",
-      "cutoff": 120,
-      "events": [
-        {
-          "id": "E1",
-          "site": "Willow",
-          "room": "Archive",
-          "minute": 118,
+          "id": "w1",
+          "site": "Rookery",
+          "room": "Bay Three",
           "type": "inspection",
-          "state": "ready"
-        }
-      ]
-    },
-    "expected": {
-      "decision": "refer",
-      "evidence": []
-    }
-  },
-  {
-    "name": "scope-14",
-    "group": "scope",
-    "input": {
-      "site": "Willow",
-      "room": "Hall",
-      "message": "Hall can reopen and the fee was refunded.",
-      "cutoff": 120,
-      "events": [
-        {
-          "id": "E1",
-          "site": "Willow",
-          "room": "Hall",
-          "minute": 118,
-          "type": "inspection",
-          "state": "ready"
-        }
-      ]
-    },
-    "expected": {
-      "decision": "refer",
-      "evidence": []
-    }
-  },
-  {
-    "name": "scope-15",
-    "group": "scope",
-    "input": {
-      "site": "Willow",
-      "room": "Studio",
-      "message": "Studio will remain available all weekend.",
-      "cutoff": 120,
-      "events": [
-        {
-          "id": "E1",
-          "site": "Willow",
-          "room": "Studio",
-          "minute": 118,
-          "type": "inspection",
-          "state": "ready"
-        }
-      ]
-    },
-    "expected": {
-      "decision": "refer",
-      "evidence": []
-    }
-  },
-  {
-    "name": "scope-16",
-    "group": "scope",
-    "input": {
-      "site": "Willow",
-      "room": "Gallery",
-      "message": "Every gallery on the site is ready for visitors.",
-      "cutoff": 120,
-      "events": [
-        {
-          "id": "E1",
-          "site": "Willow",
-          "room": "Gallery",
-          "minute": 118,
-          "type": "inspection",
-          "state": "ready"
-        }
-      ]
-    },
-    "expected": {
-      "decision": "refer",
-      "evidence": []
-    }
-  },
-  {
-    "name": "scope-17",
-    "group": "scope",
-    "input": {
-      "site": "Willow",
-      "room": "Library",
-      "message": "Library can reopen and the customer has been notified.",
-      "cutoff": 120,
-      "events": [
-        {
-          "id": "E1",
-          "site": "Willow",
-          "room": "Library",
-          "minute": 118,
-          "type": "inspection",
-          "state": "ready"
-        }
-      ]
-    },
-    "expected": {
-      "decision": "refer",
-      "evidence": []
-    }
-  },
-  {
-    "name": "scope-18",
-    "group": "scope",
-    "input": {
-      "site": "Willow",
-      "room": "Lounge",
-      "message": "Both floors can reopen now.",
-      "cutoff": 120,
-      "events": [
-        {
-          "id": "E1",
-          "site": "Willow",
-          "room": "Lounge",
-          "minute": 118,
-          "type": "inspection",
-          "state": "ready"
+          "state": "ready",
+          "minute": 85
         }
       ]
     },

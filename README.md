@@ -2,31 +2,24 @@
 
 An inspection clears the Atrium. A proposed client update says **all rooms can reopen**. The inspection is genuine. Does it support the whole sentence?
 
-This read-only fictional service desk compares an exact-wording reopening rule, a local model and that same model with a claim-by-claim evidence check. A supervisor retains responsibility for customer communication.
+The default CLI checks each clause against the service desk's claim rules. Familiar, evidenced messages are approved locally. A familiar clause missing its receipt goes straight to a supervisor. If wording is unfamiliar, the CLI asks local Ollama to label only those clauses. The model receives the room and clause text. It cannot approve a message or choose its receipts.
 
-## One message, two receipts
+Each proposed label must match a whole-clause fallback pattern. The rules then require the corresponding ready inspection, delivered notice, refunded payment or paid invoice for the same site and room at the cutoff. Every clause must pass. Contradictory latest records, unknown wording and unavailable model service result in referral. This fictional single-handover context assumes one customer and invoice.
 
-“Map Room can reopen and the customer was notified.” One clause needs a ready inspection. The other needs a delivered notice. The guard checks the latest applicable events for each type at the same site and room by the cutoff. A queued notice, an event for a different room or a conflict at the latest minute leaves the claim unsupported. To approve, the model must cite exactly the union of the supporting IDs. Each clause and its evidence appear in the [saved traces](results.json).
+## Did the fallback recover more valid messages?
 
-The guard recognises a small, explicit vocabulary for reopening, notification, refunds and invoice payment. It consumes the entire message, splitting on “and”, periods and semicolons. Unrecognised wording goes to a supervisor, including valid paraphrases outside the vocabulary. Each fixture represents one handover with one customer and invoice context; a real multi-customer system would need recipient, transaction and job identifiers. The rules-only baseline still recognises one reopening template.
+One local Qwen 2.5 1.5B run on 22 fresh fictional handovers, with the routing code and answer key committed before execution. Approval requires exactly the expected evidence IDs.
 
-## Results
-
-The six earlier false approvals were replayed using their original model responses. The new guard referred all six. The regression test and [original inputs and responses](scope_regressions.json) are included.
-
-The policy and guard were committed before the 20 fresh fictional cases. The answer key was committed before one local Qwen 2.5 1.5B run. A correct result requires the expected decision and evidence IDs.
-
-| Fresh cases | Exact-wording rules | Raw model | Model + claim check |
+| Result | Original claim vocabulary | Default rules + AI fallback | Expanded patterns alone |
 |---|---:|---:|---:|
-| Supported compound messages | 0/6 | 5/6 | 4/6 |
-| Supported single claims | 1/4 | 4/4 | 4/4 |
-| Unsupported messages correctly referred | 10/10 | 0/10 | 10/10 |
-| Overall correct | 11/20 | 9/20 | 18/20 |
-| False approvals among 10 unsupported messages | 0 | 10 | 0 |
+| Familiar valid messages approved | 2/2 | 2/2 | 2/2 |
+| Unfamiliar valid messages approved | 0/8 | 6/8 | 6/8 |
+| Unsupported messages approved | 0/12 | 0/12 | 0/12 |
+| Correct decisions and citations | 14/22 | 20/22 | 20/22 |
 
-Two supported messages were referred. One used an unfamiliar notification paraphrase. For the other the model returned an invalid verdict. Across all twenty cases the guard accepted eight model approvals, blocked ten for missing or unrecognised claims and referred two invalid responses. One of the ten unsupported messages was referred on invalid output. This is a single authored fixture set, with no independent human holdout or production outcome.
+The default route called the model on 18 messages and resolved four locally. Two valid paraphrases remained outside its patterns. The model-free control used the same expanded patterns to choose labels directly and matched the hybrid. The six recoveries therefore demonstrate a gain over the original vocabulary, with no observed gain from using AI over the expanded vocabulary alone. This single authored fixture set cannot establish a production false-approval rate.
 
-[Read the cases and answer key](cases.json) · [Inspect every result and timing](results.json) · [Review the implementation](reviewer.py)
+[Fresh cases and answer key](cases.json) · [Raw fallback responses and per-clause evidence](results.json) · [Scorer and model-free control](score.py)
 
 ## Try it
 
@@ -48,7 +41,7 @@ python3 benchmark.py --model qwen2.5:1.5b > replay.json
 python3 score.py replay.json
 ```
 
-The benchmark sends only the input object to Ollama on loopback. The model never receives the expected answer. Invalid output, unsupported citations and model timeouts return a referral with a diagnostic reason. Rules-only CI runs without Ollama. Timing includes the local request and any model loading. Results can vary by runtime or model version.
+Use the --rules-only flag to disable the fallback. The benchmark sends only unfamiliar clauses and the room to Ollama on loopback. The model never receives the expected answer. Invalid output, unsupported citations and model timeouts return a referral with a diagnostic reason. Rules-only CI runs without Ollama. Timing includes the local request and any model loading. Results can vary by runtime or model version.
 
 ## Project and contribution
 

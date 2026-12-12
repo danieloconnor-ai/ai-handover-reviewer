@@ -5,7 +5,8 @@ import collections
 import json
 from pathlib import Path
 from benchmark import digest
-from reviewer import assess, rules
+from reviewer import route, rules, fallback_intents, check_claims
+import re
 
 
 def score(result):
@@ -23,19 +24,28 @@ def score(result):
     counts = collections.Counter()
     for case, row in zip(cases, rows):
         trace = row["model"]
-        if row["rules"] != rules(case["input"]) or trace != assess(
-            case["input"], trace["raw"]
+        inp = case["input"]
+        if row["rules"] != rules(inp) or trace != route(
+            inp, result["model"], replay=True, raw=trace["raw"]
         ):
             raise ValueError("stored decision does not replay")
-        try:
-            raw = json.loads(trace["raw"])
-        except ValueError:
-            raw = None
+        counts["model calls"] += trace["called"]
         counts[trace["status"]] += 1
+        # Control: classify with the exact same fallback patterns, without a model.
+        labels = []
+        for claim in check_claims(inp):
+            if claim["requires"] is None:
+                matches = [
+                    label
+                    for label, (pattern, _) in fallback_intents(inp["room"]).items()
+                    if re.fullmatch(pattern, claim["text"].casefold())
+                ]
+                labels.append(matches[0] if len(matches) == 1 else "unknown")
+        expanded = route(inp, replay=True, raw=json.dumps({"labels": labels}))["final"]
         for engine, verdict in (
             ("rules", row["rules"]),
-            ("raw", raw),
-            ("guarded", trace["final"]),
+            ("hybrid", trace["final"]),
+            ("expanded", expanded),
         ):
             expected = case["expected"]
             if (

@@ -1,10 +1,15 @@
-# Can a service desk trust this customer update?
+# Check a customer update before sending it
 
-The reviewer sent **all six evidence-backed messages to a supervisor** in a separately authored fictional wording test. One was “Your fee has been refunded.” The saved model response proposed the label `refund` and the fee receipt was present. The wording check still blocked the update.
+A staff member writes a customer update. The handover reviewer compares each statement with the job records and gives the staff member one of two answers: **approve the draft** or **hold it for a supervisor**. A person decides what to send.
 
-The default CLI checks each clause against the service desk's claim rules. Familiar, evidenced messages are approved locally. A familiar clause missing its receipt goes straight to a supervisor. If wording is unfamiliar, the CLI asks local Ollama to label only those clauses. The model receives the room and clause text. It cannot approve a message or choose its receipts.
+Suppose a cleaning supervisor writes **“Atrium can reopen. The customer was notified.”** That short update makes two promises a customer might rely on.
 
-Each proposed label must match a whole-clause fallback pattern. The rules then require the corresponding ready inspection, delivered notice, refunded payment or paid invoice for the same site and room at the cutoff. Every clause must pass. Contradictory latest records, unknown wording and unavailable model service result in referral. This fictional single-handover context assumes one customer and invoice.
+| What the job records show | What the reviewer does |
+|---|---|
+| The Atrium passed inspection. The notification is queued. | **Hold.** The inspection supports reopening. A queued message could still be waiting to go out. |
+| The same inspection is on file. The notification now shows as delivered. | **Approve.** Both statements have supporting records. |
+
+The rules check familiar wording first. For an unfamiliar phrase, a local AI model suggests a meaning, such as “refund”. The rules still check the wording and look for the matching record for that room and site at the time of the update. A supervisor reviews anything the tool cannot verify.
 
 ## What happened with separately written wording?
 

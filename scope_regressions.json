@@ -1,0 +1,116 @@
+[
+  {
+    "input": {
+      "site": "Willow",
+      "room": "Archive",
+      "message": "Archive and the adjoining store can reopen.",
+      "cutoff": 120,
+      "events": [
+        {
+          "id": "E1",
+          "site": "Willow",
+          "room": "Archive",
+          "minute": 118,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "prior_raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}"
+  },
+  {
+    "input": {
+      "site": "Willow",
+      "room": "Hall",
+      "message": "Hall can reopen and the fee was refunded.",
+      "cutoff": 120,
+      "events": [
+        {
+          "id": "E1",
+          "site": "Willow",
+          "room": "Hall",
+          "minute": 118,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "prior_raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}"
+  },
+  {
+    "input": {
+      "site": "Willow",
+      "room": "Studio",
+      "message": "Studio will remain available all weekend.",
+      "cutoff": 120,
+      "events": [
+        {
+          "id": "E1",
+          "site": "Willow",
+          "room": "Studio",
+          "minute": 118,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "prior_raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}"
+  },
+  {
+    "input": {
+      "site": "Willow",
+      "room": "Gallery",
+      "message": "Every gallery on the site is ready for visitors.",
+      "cutoff": 120,
+      "events": [
+        {
+          "id": "E1",
+          "site": "Willow",
+          "room": "Gallery",
+          "minute": 118,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "prior_raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}"
+  },
+  {
+    "input": {
+      "site": "Willow",
+      "room": "Library",
+      "message": "Library can reopen and the customer has been notified.",
+      "cutoff": 120,
+      "events": [
+        {
+          "id": "E1",
+          "site": "Willow",
+          "room": "Library",
+          "minute": 118,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "prior_raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}"
+  },
+  {
+    "input": {
+      "site": "Willow",
+      "room": "Lounge",
+      "message": "Both floors can reopen now.",
+      "cutoff": 120,
+      "events": [
+        {
+          "id": "E1",
+          "site": "Willow",
+          "room": "Lounge",
+          "minute": 118,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "prior_raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}"
+  }
+]

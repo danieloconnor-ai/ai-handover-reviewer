@@ -5,7 +5,12 @@ import json
 import sys
 import urllib.request
 
-HOLD = {"decision": "refer", "evidence": []}
+
+def referral():
+    return {"decision": "refer", "evidence": []}
+
+
+LOCAL = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 POLICY = """Decide whether the proposed client message is fully supported.
 Scope: one named room can reopen. Refer broader claims (including all rooms),
 additional promises, or uncertainty to a supervisor. Only the latest effective
@@ -48,14 +53,17 @@ def inspections(case):
     return []
 
 
-def review(case, model=None, timeout=35):
+def rules(case):
     validate(case)
-    if model is None:
-        ids = inspections(case)
-        message = case["message"].strip().casefold().rstrip(".")
-        if ids and message == case["room"].casefold() + " can reopen":
-            return {"decision": "approve", "evidence": ids}
-        return HOLD.copy()
+    ids = inspections(case)
+    message = case["message"].strip().casefold().rstrip(".")
+    if ids and message == case["room"].casefold() + " can reopen":
+        return {"decision": "approve", "evidence": ids}
+    return referral()
+
+
+def model_trace(case, model, timeout=35):
+    validate(case)
     payload = {
         "model": model,
         "system": POLICY,
@@ -70,22 +78,51 @@ def review(case, model=None, timeout=35):
         headers={"Content-Type": "application/json"},
     )
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as response:
-            verdict = json.loads(json.load(response)["response"])
-        if verdict == HOLD:
-            return verdict
-        ids = verdict["evidence"]
-        if (
-            verdict["decision"] == "approve"
-            and isinstance(ids, list)
-            and ids
-            and all(isinstance(i, str) for i in ids)
-            and sorted(ids) == inspections(case)
-        ):
-            return {"decision": "approve", "evidence": sorted(ids)}
-        return {**HOLD, "reason": "invalid verdict or unsupported citation"}
+        with LOCAL.open(req, timeout=timeout) as response:
+            raw = json.load(response)["response"]
+            if not isinstance(raw, str):
+                raise ValueError("invalid model response envelope")
     except (OSError, ValueError, TypeError, KeyError) as error:
-        return {**HOLD, "reason": type(error).__name__}
+        return {
+            "status": "service_error",
+            "error": type(error).__name__,
+            "raw": None,
+            "final": referral(),
+        }
+    return assess(case, raw)
+
+
+def assess(case, raw):
+    try:
+        verdict = json.loads(raw)
+    except ValueError:
+        verdict = None
+    status = "invalid_output"
+    final = referral()
+    if verdict == final:
+        status = "accepted"
+    elif (
+        isinstance(verdict, dict)
+        and set(verdict) == {"decision", "evidence"}
+        and verdict["decision"] == "approve"
+    ):
+        ids = verdict["evidence"]
+        if isinstance(ids, list) and ids and all(isinstance(i, str) for i in ids):
+            if sorted(ids) == inspections(case):
+                status = "accepted"
+                final = {"decision": "approve", "evidence": sorted(ids)}
+            else:
+                status = "citation_block"
+    return {"status": status, "raw": raw, "final": final}
+
+
+def review(case, model=None, timeout=35):
+    if model is None:
+        return rules(case)
+    trace = model_trace(case, model, timeout)
+    if trace["status"] == "accepted":
+        return trace["final"]
+    return {**trace["final"], "reason": trace.get("error", trace["status"])}
 
 
 if __name__ == "__main__":

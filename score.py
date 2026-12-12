@@ -73,12 +73,25 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("file", nargs="?", default="results.json")
     parser.add_argument("--cases", type=Path, default=Path("cases.json"))
+    parser.add_argument(
+        "--case", help="inspect one named case after validating the entire receipt"
+    )
     args = parser.parse_args()
     try:
-        print(
-            json.dumps(
-                score(json.loads(Path(args.file).read_text()), args.cases), indent=2
-            )
-        )
+        result = json.loads(Path(args.file).read_text())
+        summary = score(result, args.cases)
+        if args.case:
+            for case, row in zip(json.loads(args.cases.read_text()), result["rows"]):
+                if case["name"] == args.case:
+                    summary = {
+                        "message": case["input"]["message"],
+                        "expected": case["expected"],
+                        "observed": row["model"]["final"],
+                        "clause_checks": row["model"]["claims"],
+                    }
+                    break
+            else:
+                raise ValueError("unknown case name")
+        print(json.dumps(summary, indent=2))
     except ValueError as error:
         parser.exit(1, str(error) + "\n")

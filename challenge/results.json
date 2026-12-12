@@ -1,0 +1,372 @@
+{
+  "model": "qwen2.5:1.5b",
+  "fixture_sha256": "c331b1097444bd5fbd99d6f586d454e0170222c322311b94d7f1d200e0ef86f0",
+  "reviewer_sha256": "56fbb418c6fadf8de561003015b335a8562e12ae41221856c9ef75e87ecc7ac8",
+  "rows": [
+    {
+      "name": "blind-01",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "model": {
+        "status": "fallback",
+        "called": true,
+        "raw": "{\"labels\": [\"reopen\"]}",
+        "claims": [
+          {
+            "text": "Good news: the latest inspection has cleared the Green Room at Fern House to reopen now",
+            "requires": null,
+            "evidence": [],
+            "proposed_label": "reopen"
+          }
+        ],
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        }
+      },
+      "rules_seconds": 8.720799814909697e-05,
+      "model_seconds": 3.047530082985759
+    },
+    {
+      "name": "blind-02",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "model": {
+        "status": "fallback",
+        "called": true,
+        "raw": "{\"labels\": [\"notify\", \"paid\"]}",
+        "claims": [
+          {
+            "text": "You did receive the notification,",
+            "requires": null,
+            "evidence": [],
+            "proposed_label": "notify"
+          },
+          {
+            "text": "the invoice shows as paid",
+            "requires": null,
+            "evidence": [],
+            "proposed_label": "paid"
+          }
+        ],
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        }
+      },
+      "rules_seconds": 5.049991887062788e-05,
+      "model_seconds": 0.43466504104435444
+    },
+    {
+      "name": "blind-03",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "model": {
+        "status": "fallback",
+        "called": true,
+        "raw": "{\"labels\": [\"refund\"]}",
+        "claims": [
+          {
+            "text": "Your fee has been refunded",
+            "requires": null,
+            "evidence": [],
+            "proposed_label": "refund"
+          }
+        ],
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        }
+      },
+      "rules_seconds": 5.041598342359066e-05,
+      "model_seconds": 0.35786958399694413
+    },
+    {
+      "name": "blind-04",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "model": {
+        "status": "fallback",
+        "called": true,
+        "raw": "{\"labels\": [\"reopen\"]}",
+        "claims": [
+          {
+            "text": "The Green Room is cleared to reopen now, you received the notification,",
+            "requires": null,
+            "evidence": [],
+            "proposed_label": "reopen"
+          },
+          {
+            "text": "the fee was refunded",
+            "requires": [
+              "payment",
+              "refunded"
+            ],
+            "evidence": [
+              "F"
+            ]
+          }
+        ],
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        }
+      },
+      "rules_seconds": 6.883300375193357e-05,
+      "model_seconds": 0.8172789579257369
+    },
+    {
+      "name": "blind-05",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "model": {
+        "status": "fallback",
+        "called": true,
+        "raw": "{\"labels\": [\"paid\", \"reopen\"]}",
+        "claims": [
+          {
+            "text": "I can confirm the invoice is paid",
+            "requires": null,
+            "evidence": [],
+            "proposed_label": "paid"
+          },
+          {
+            "text": "the latest inspection clears the Green Room at Fern House to reopen",
+            "requires": null,
+            "evidence": [],
+            "proposed_label": "reopen"
+          }
+        ],
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        }
+      },
+      "rules_seconds": 3.329198807477951e-05,
+      "model_seconds": 0.4476580829359591
+    },
+    {
+      "name": "blind-06",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "model": {
+        "status": "fallback",
+        "called": true,
+        "raw": "{\"labels\": [\"notify\"]}",
+        "claims": [
+          {
+            "text": "Our records show you did receive the notification",
+            "requires": null,
+            "evidence": [],
+            "proposed_label": "notify"
+          }
+        ],
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        }
+      },
+      "rules_seconds": 9.087496437132359e-05,
+      "model_seconds": 0.3491761669283733
+    },
+    {
+      "name": "blind-07",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "model": {
+        "status": "fallback",
+        "called": true,
+        "raw": "{\"labels\": [\"reopen\", \"paid\"]}",
+        "claims": [
+          {
+            "text": "The Green Room at Fern House is cleared to reopen now,",
+            "requires": null,
+            "evidence": [],
+            "proposed_label": "reopen"
+          },
+          {
+            "text": "your invoice has been paid",
+            "requires": null,
+            "evidence": [],
+            "proposed_label": "paid"
+          }
+        ],
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        }
+      },
+      "rules_seconds": 9.729107841849327e-05,
+      "model_seconds": 0.8380224169231951
+    },
+    {
+      "name": "blind-08",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "model": {
+        "status": "fallback",
+        "called": true,
+        "raw": "{\"labels\": [\"refund\"]}",
+        "claims": [
+          {
+            "text": "Your fee was refunded",
+            "requires": null,
+            "evidence": [],
+            "proposed_label": "refund"
+          }
+        ],
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        }
+      },
+      "rules_seconds": 6.070802919566631e-05,
+      "model_seconds": 0.36200670793186873
+    },
+    {
+      "name": "blind-09",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "model": {
+        "status": "fallback",
+        "called": true,
+        "raw": "{\"labels\": [\"paid\", \"refund\"]}",
+        "claims": [
+          {
+            "text": "Your invoice is paid, the fee has been refunded,",
+            "requires": null,
+            "evidence": [],
+            "proposed_label": "paid"
+          },
+          {
+            "text": "you received the notification",
+            "requires": null,
+            "evidence": [],
+            "proposed_label": "refund"
+          }
+        ],
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        }
+      },
+      "rules_seconds": 5.0958944484591484e-05,
+      "model_seconds": 0.5514613330597058
+    },
+    {
+      "name": "blind-10",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "model": {
+        "status": "fallback",
+        "called": true,
+        "raw": "{\"labels\": [\"reopen\", \"notify\"]}",
+        "claims": [
+          {
+            "text": "The Green Room can reopen now,",
+            "requires": null,
+            "evidence": [],
+            "proposed_label": "reopen"
+          },
+          {
+            "text": "you were notified",
+            "requires": null,
+            "evidence": [],
+            "proposed_label": "notify"
+          }
+        ],
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        }
+      },
+      "rules_seconds": 6.758305244147778e-05,
+      "model_seconds": 0.5384692919906229
+    },
+    {
+      "name": "blind-11",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "model": {
+        "status": "fallback",
+        "called": true,
+        "raw": "{\"labels\": [\"refund\", \"reopen\"]}",
+        "claims": [
+          {
+            "text": "The refund has gone through,",
+            "requires": null,
+            "evidence": [],
+            "proposed_label": "refund"
+          },
+          {
+            "text": "the Green Room is clear to reopen now",
+            "requires": null,
+            "evidence": [],
+            "proposed_label": "reopen"
+          }
+        ],
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        }
+      },
+      "rules_seconds": 5.52500132471323e-05,
+      "model_seconds": 0.5628279580269009
+    },
+    {
+      "name": "blind-12",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "model": {
+        "status": "rules",
+        "called": false,
+        "raw": null,
+        "claims": [
+          {
+            "text": "The latest inspection clears the Green Room to reopen now, you received the notification,",
+            "requires": null,
+            "evidence": []
+          },
+          {
+            "text": "the fee was refunded",
+            "requires": [
+              "payment",
+              "refunded"
+            ],
+            "evidence": []
+          }
+        ],
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        }
+      },
+      "rules_seconds": 0.00016058306209743023,
+      "model_seconds": 5.266699008643627e-05
+    }
+  ]
+}

@@ -13,3 +13,4 @@ jobs:
       - run: python -m unittest -v
       - run: python reviewer.py example.json
       - run: python score.py results.json
+      - run: python score.py --cases challenge/cases.json challenge/results.json

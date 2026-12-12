@@ -21,6 +21,27 @@ The expanded patterns supply the extra coverage. The model selects a proposed la
 
 [Fresh cases and answer key](cases.json) · [Raw fallback responses and per-clause evidence](results.json) · [Scorer and model-free control](score.py)
 
+## What happened with separately written wording?
+
+A fresh Claude session received only a [service-desk brief](challenge/brief.txt). Its first response supplied twelve fictional messages, the available receipts and an answer key. The wording and key were frozen before the local Qwen run. The reviewer and its vocabulary stayed at the preceding published revision. This was a separate AI author, with no human customer participation.
+
+| On the twelve new messages | Original rules | Hybrid | Expanded rules |
+|---|---:|---:|---:|
+| Supported updates approved | 0/6 | 0/6 | 0/6 |
+| Unsupported updates approved | 0/6 | 0/6 | 0/6 |
+| Total referred | 12/12 | 12/12 | 12/12 |
+
+For **“Your fee has been refunded.”** the fixture supplied the refund receipt. The hybrid still sent the message to a supervisor. Its fallback patterns did not cover that wording. Eleven calls to the local model produced no additional approvals on this set. A reviewer that referred everything would earn the same 6/12 overall. The earlier 20/22 figure describes the authored coverage set.
+
+**Try the failure yourself.** The first command checks both source digests and replays all twelve decisions, then displays the expected and observed decision for this message. The second exercises a separate evidence check: keep the same customer sentence, then change the notice's site, room, time or delivery status.
+
+```sh
+python3 score.py challenge/results.json --cases challenge/cases.json --case blind-03
+python3 -m unittest -v test_evidence_boundaries
+```
+
+The CLI boundary test approved the complete handover and referred all six altered versions. In a disposable copy, removing the cutoff check made the one-minute-late case fail. The next evidence needed is independently labelled, consented operator wording with a useful approval rate for supported messages. An actual customer pilot remains untested.
+
 ## Try it
 
 From the repository root with Python 3.12:

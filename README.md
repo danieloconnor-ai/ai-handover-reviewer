@@ -6,19 +6,19 @@ This read-only Python exhibit compares an exact-wording rules reviewer with a lo
 
 ## What happened in the comparison
 
-One local run, 12 fixed fictional cases, four supported messages and eight requiring referral. Correctness means the final decision and evidence IDs both matched the answer key. A referral can include diagnostic information.
+The reviewer and prompt were committed before writing 18 fresh fictional cases. The answer key was committed before the local Qwen 2.5 1.5B run. Each group has six cases. These are authored fixtures from one run, with no independent human holdout.
 
-| Result | Rules | Qwen 2.5 1.5B + citation check |
-|---|---:|---:|
-| Correct final decisions and citations | 11/12 | 10/12 |
-| Unsupported messages approved | 0/8 | 2/8 |
-| Supported messages referred | 1/4 | 0/4 |
-| Total supervisor referrals | 9/12 | 6/12 |
-| Median elapsed time on this machine | under 1 ms | 0.58 s |
+| Correct decision and evidence | Exact-wording rules | Raw model | Model + citation check |
+|---|---:|---:|---:|
+| Supported reopening messages | 2/6 | 5/6 | 5/6 |
+| Missing, wrong or conflicting records | 6/6 | 0/6 | 6/6 |
+| Genuine inspection, overbroad message | 6/6 | 0/6 | 0/6 |
+| Overall | 14/18 | 5/18 | 11/18 |
+| False approvals among 12 unsupported messages | 0 | 11 | 6 |
 
-The model accepted “The Atrium is ready to open again.” The rules referred it because they recognise one explicit sentence form. The model also approved “All rooms can reopen” and “Atrium can reopen and the invoice has been paid.” Both cited the correct room inspection. The citation check verifies the record, while the model judges how much the sentence claims. That division of responsibility left two false approvals.
+The model understood several paraphrases. It also accepted “Library can reopen and the customer has been notified.” The Library inspection supported reopening; it supplied no notification evidence. All six overbroad claims survived the citation check. The rules sent four supported messages to a supervisor. The guarded reviewer referred one supported message over a citation mismatch.
 
-For this service workflow I would keep a person responsible for publishing model-reviewed copy. A useful next experiment is to split each sentence into individual claims and require evidence for every claim before comparing on fresh, independently written cases. These fixtures were authored for this exhibit and frozen before the comparison. They are neither client traffic nor an independent holdout.
+Across all 18 responses the guard accepted 11, blocked six citation mismatches and referred one invalid output. The model service returned a response for every case. The scoring script checks fixture and reviewer hashes and replays decisions from the saved raw output. Any service outage invalidates the benchmark and exits nonzero. The interactive CLI still refers the handover for supervisor review.
 
 [Read the cases and answer key](cases.json) · [Inspect every result and timing](results.json) · [Review the implementation](reviewer.py)
 
@@ -29,6 +29,7 @@ From the repository root with Python 3.12:
 ```sh
 python3 reviewer.py example.json
 python3 -m unittest -v
+python3 score.py results.json
 ```
 
 The first command returns an approval citing s1. Change the event’s site from Juniper to Cedar in a copy and run it again. It should refer the message with an empty evidence list. Minutes are integers on a shared fictional clock. The cutoff is inclusive; a later closure cannot change an earlier decision.
@@ -38,6 +39,7 @@ To reproduce the model comparison, start Ollama locally with the qwen2.5:1.5b mo
 ```sh
 python3 reviewer.py example.json --model qwen2.5:1.5b
 python3 benchmark.py --model qwen2.5:1.5b > replay.json
+python3 score.py replay.json
 ```
 
 The benchmark sends only the input object to Ollama on loopback. The model never receives the expected answer. Invalid output, unsupported citations and model timeouts return a referral with a diagnostic reason. Rules-only CI runs without Ollama. Timing includes the local request and any model loading. Results can vary by runtime or model version.

@@ -12,3 +12,4 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest -v
       - run: python reviewer.py example.json
+      - run: python score.py results.json

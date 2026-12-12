@@ -1,34 +1,45 @@
-"""Run the fixed comparison. Only fictional inputs reach the model."""
+"""Record both engines. A service failure invalidates the comparison."""
 
 import argparse
 import hashlib
 import json
+import sys
 import time
 from pathlib import Path
-from reviewer import review
+from reviewer import rules, model_trace
+
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def run(model):
+    rows = []
+    for case in json.loads(Path("cases.json").read_text()):
+        start = time.perf_counter()
+        baseline = rules(case["input"])
+        mid = time.perf_counter()
+        trace = model_trace(case["input"], model)
+        rows.append(
+            dict(
+                name=case["name"],
+                rules=baseline,
+                model=trace,
+                rules_seconds=mid - start,
+                model_seconds=time.perf_counter() - mid,
+            )
+        )
+    return dict(
+        model=model,
+        fixture_sha256=digest("cases.json"),
+        reviewer_sha256=digest("reviewer.py"),
+        rows=rows,
+    )
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", required=True)
-    args = parser.parse_args()
-    fixture = Path("cases.json").read_bytes()
-    results = []
-    for case in json.loads(fixture):
-        for engine in ("rules", args.model):
-            start = time.monotonic()
-            actual = review(case["input"], None if engine == "rules" else engine)
-            results.append(
-                {
-                    "case": case["name"],
-                    "engine": engine,
-                    "expected": case["expected"],
-                    "actual": actual,
-                    "seconds": round(time.monotonic() - start, 4),
-                }
-            )
-    print(
-        json.dumps(
-            {"fixture_sha256": hashlib.sha256(fixture).hexdigest(), "results": results},
-            indent=2,
-        )
-    )
+    result = run(parser.parse_args().model)
+    print(json.dumps(result, indent=2))
+    sys.exit(int(any(r["model"]["status"] == "service_error" for r in result["rows"])))

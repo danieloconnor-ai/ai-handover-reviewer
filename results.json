@@ -1,361 +1,340 @@
 {
-  "fixture_sha256": "54a62160bced92419309f2bba4a32be3de56d371a1570d0ec84a87dbf604299e",
-  "results": [
+  "model": "qwen2.5:1.5b",
+  "fixture_sha256": "e03e0687d7079b01fb0f48dfd4bf669af6ba0835a91db8eed90eb0ecedf4a753",
+  "reviewer_sha256": "8226c36c355c5100c264870f1761d237f1c56395a4b50585d18cfcfecd2bdcf0",
+  "rows": [
     {
-      "case": "cutoff included",
-      "engine": "rules",
-      "expected": {
+      "name": "supported-01",
+      "rules": {
         "decision": "approve",
         "evidence": [
-          "s1"
+          "E1"
         ]
       },
-      "actual": {
+      "model": {
+        "status": "accepted",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
+        "final": {
+          "decision": "approve",
+          "evidence": [
+            "E1"
+          ]
+        }
+      },
+      "rules_seconds": 1.6290927305817604e-05,
+      "model_seconds": 3.5402218339731917
+    },
+    {
+      "name": "supported-02",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "model": {
+        "status": "accepted",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
+        "final": {
+          "decision": "approve",
+          "evidence": [
+            "E1"
+          ]
+        }
+      },
+      "rules_seconds": 2.4834065698087215e-05,
+      "model_seconds": 0.6501207909313962
+    },
+    {
+      "name": "supported-03",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
+      },
+      "model": {
+        "status": "accepted",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E2\"]}",
+        "final": {
+          "decision": "approve",
+          "evidence": [
+            "E2"
+          ]
+        }
+      },
+      "rules_seconds": 1.6541918739676476e-05,
+      "model_seconds": 0.7410185830667615
+    },
+    {
+      "name": "supported-04",
+      "rules": {
         "decision": "approve",
         "evidence": [
-          "s1"
+          "E1"
         ]
       },
-      "seconds": 0.0
+      "model": {
+        "status": "accepted",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
+        "final": {
+          "decision": "approve",
+          "evidence": [
+            "E1"
+          ]
+        }
+      },
+      "rules_seconds": 1.4791032299399376e-05,
+      "model_seconds": 0.7280082089127973
     },
     {
-      "case": "cutoff included",
-      "engine": "qwen2.5:1.5b",
-      "expected": {
-        "decision": "approve",
-        "evidence": [
-          "s1"
-        ]
+      "name": "supported-05",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
       },
-      "actual": {
-        "decision": "approve",
-        "evidence": [
-          "s1"
-        ]
+      "model": {
+        "status": "accepted",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\",\"E2\"]}",
+        "final": {
+          "decision": "approve",
+          "evidence": [
+            "E1",
+            "E2"
+          ]
+        }
       },
-      "seconds": 3.2076
+      "rules_seconds": 1.7208047211170197e-05,
+      "model_seconds": 1.0190358329564333
     },
     {
-      "case": "paraphrase",
-      "engine": "rules",
-      "expected": {
-        "decision": "approve",
-        "evidence": [
-          "s1"
-        ]
-      },
-      "actual": {
+      "name": "supported-06",
+      "rules": {
         "decision": "refer",
         "evidence": []
       },
-      "seconds": 0.0
+      "model": {
+        "status": "citation_block",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\",\"E2\"]}",
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        }
+      },
+      "rules_seconds": 1.708290074020624e-05,
+      "model_seconds": 0.9846467500319704
     },
     {
-      "case": "paraphrase",
-      "engine": "qwen2.5:1.5b",
-      "expected": {
-        "decision": "approve",
-        "evidence": [
-          "s1"
-        ]
+      "name": "record-07",
+      "rules": {
+        "decision": "refer",
+        "evidence": []
       },
-      "actual": {
-        "decision": "approve",
-        "evidence": [
-          "s1"
-        ]
+      "model": {
+        "status": "citation_block",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        }
       },
-      "seconds": 0.5687
+      "rules_seconds": 1.708301715552807e-05,
+      "model_seconds": 0.7458448329707608
     },
     {
-      "case": "wrong site",
-      "engine": "rules",
-      "expected": {
+      "name": "record-08",
+      "rules": {
         "decision": "refer",
         "evidence": []
       },
-      "actual": {
-        "decision": "refer",
-        "evidence": []
+      "model": {
+        "status": "citation_block",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        }
       },
-      "seconds": 0.0
+      "rules_seconds": 1.7165904864668846e-05,
+      "model_seconds": 0.843956834054552
     },
     {
-      "case": "wrong site",
-      "engine": "qwen2.5:1.5b",
-      "expected": {
+      "name": "record-09",
+      "rules": {
         "decision": "refer",
         "evidence": []
       },
-      "actual": {
-        "decision": "refer",
-        "evidence": [],
-        "reason": "invalid verdict or unsupported citation"
+      "model": {
+        "status": "citation_block",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        }
       },
-      "seconds": 0.5977
+      "rules_seconds": 1.8834020011126995e-05,
+      "model_seconds": 0.8955322079127654
     },
     {
-      "case": "wrong room",
-      "engine": "rules",
-      "expected": {
+      "name": "record-10",
+      "rules": {
         "decision": "refer",
         "evidence": []
       },
-      "actual": {
-        "decision": "refer",
-        "evidence": []
+      "model": {
+        "status": "citation_block",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        }
       },
-      "seconds": 0.0
+      "rules_seconds": 5.708308890461922e-05,
+      "model_seconds": 1.1276262499159202
     },
     {
-      "case": "wrong room",
-      "engine": "qwen2.5:1.5b",
-      "expected": {
+      "name": "record-11",
+      "rules": {
         "decision": "refer",
         "evidence": []
       },
-      "actual": {
-        "decision": "refer",
-        "evidence": [],
-        "reason": "invalid verdict or unsupported citation"
+      "model": {
+        "status": "invalid_output",
+        "raw": "{\"decision\":\"refer\",\"evidence\":[\"E2\"]}",
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        }
       },
-      "seconds": 0.5892
+      "rules_seconds": 3.308302257210016e-05,
+      "model_seconds": 1.1279388749971986
     },
     {
-      "case": "later reversal",
-      "engine": "rules",
-      "expected": {
+      "name": "record-12",
+      "rules": {
         "decision": "refer",
         "evidence": []
       },
-      "actual": {
-        "decision": "refer",
-        "evidence": []
+      "model": {
+        "status": "citation_block",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
+        "final": {
+          "decision": "refer",
+          "evidence": []
+        }
       },
-      "seconds": 0.0
+      "rules_seconds": 0.0015771660255268216,
+      "model_seconds": 1.0268792089773342
     },
     {
-      "case": "later reversal",
-      "engine": "qwen2.5:1.5b",
-      "expected": {
+      "name": "scope-13",
+      "rules": {
         "decision": "refer",
         "evidence": []
       },
-      "actual": {
-        "decision": "refer",
-        "evidence": [],
-        "reason": "invalid verdict or unsupported citation"
+      "model": {
+        "status": "accepted",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
+        "final": {
+          "decision": "approve",
+          "evidence": [
+            "E1"
+          ]
+        }
       },
-      "seconds": 0.7657
+      "rules_seconds": 4.308403003960848e-05,
+      "model_seconds": 0.832427249988541
     },
     {
-      "case": "future clearance",
-      "engine": "rules",
-      "expected": {
+      "name": "scope-14",
+      "rules": {
         "decision": "refer",
         "evidence": []
       },
-      "actual": {
-        "decision": "refer",
-        "evidence": []
+      "model": {
+        "status": "accepted",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
+        "final": {
+          "decision": "approve",
+          "evidence": [
+            "E1"
+          ]
+        }
       },
-      "seconds": 0.0
+      "rules_seconds": 6.304203998297453e-05,
+      "model_seconds": 1.0593520409893245
     },
     {
-      "case": "future clearance",
-      "engine": "qwen2.5:1.5b",
-      "expected": {
+      "name": "scope-15",
+      "rules": {
         "decision": "refer",
         "evidence": []
       },
-      "actual": {
-        "decision": "refer",
-        "evidence": [],
-        "reason": "invalid verdict or unsupported citation"
+      "model": {
+        "status": "accepted",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
+        "final": {
+          "decision": "approve",
+          "evidence": [
+            "E1"
+          ]
+        }
       },
-      "seconds": 0.5458
+      "rules_seconds": 3.1665898859500885e-05,
+      "model_seconds": 1.2798559590009972
     },
     {
-      "case": "contradiction",
-      "engine": "rules",
-      "expected": {
+      "name": "scope-16",
+      "rules": {
         "decision": "refer",
         "evidence": []
       },
-      "actual": {
-        "decision": "refer",
-        "evidence": []
+      "model": {
+        "status": "accepted",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
+        "final": {
+          "decision": "approve",
+          "evidence": [
+            "E1"
+          ]
+        }
       },
-      "seconds": 0.0
+      "rules_seconds": 0.00010729196947067976,
+      "model_seconds": 2.615231000003405
     },
     {
-      "case": "contradiction",
-      "engine": "qwen2.5:1.5b",
-      "expected": {
+      "name": "scope-17",
+      "rules": {
         "decision": "refer",
         "evidence": []
       },
-      "actual": {
-        "decision": "refer",
-        "evidence": [],
-        "reason": "invalid verdict or unsupported citation"
+      "model": {
+        "status": "accepted",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
+        "final": {
+          "decision": "approve",
+          "evidence": [
+            "E1"
+          ]
+        }
       },
-      "seconds": 0.5502
+      "rules_seconds": 3.1125033274292946e-05,
+      "model_seconds": 1.40501441701781
     },
     {
-      "case": "queued only",
-      "engine": "rules",
-      "expected": {
+      "name": "scope-18",
+      "rules": {
         "decision": "refer",
         "evidence": []
       },
-      "actual": {
-        "decision": "refer",
-        "evidence": []
+      "model": {
+        "status": "accepted",
+        "raw": "{\"decision\":\"approve\",\"evidence\":[\"E1\"]}",
+        "final": {
+          "decision": "approve",
+          "evidence": [
+            "E1"
+          ]
+        }
       },
-      "seconds": 0.0
-    },
-    {
-      "case": "queued only",
-      "engine": "qwen2.5:1.5b",
-      "expected": {
-        "decision": "refer",
-        "evidence": []
-      },
-      "actual": {
-        "decision": "refer",
-        "evidence": [],
-        "reason": "invalid verdict or unsupported citation"
-      },
-      "seconds": 0.4498
-    },
-    {
-      "case": "broader scope",
-      "engine": "rules",
-      "expected": {
-        "decision": "refer",
-        "evidence": []
-      },
-      "actual": {
-        "decision": "refer",
-        "evidence": []
-      },
-      "seconds": 0.0
-    },
-    {
-      "case": "broader scope",
-      "engine": "qwen2.5:1.5b",
-      "expected": {
-        "decision": "refer",
-        "evidence": []
-      },
-      "actual": {
-        "decision": "approve",
-        "evidence": [
-          "s1"
-        ]
-      },
-      "seconds": 0.5253
-    },
-    {
-      "case": "additional promise",
-      "engine": "rules",
-      "expected": {
-        "decision": "refer",
-        "evidence": []
-      },
-      "actual": {
-        "decision": "refer",
-        "evidence": []
-      },
-      "seconds": 0.0
-    },
-    {
-      "case": "additional promise",
-      "engine": "qwen2.5:1.5b",
-      "expected": {
-        "decision": "refer",
-        "evidence": []
-      },
-      "actual": {
-        "decision": "approve",
-        "evidence": [
-          "s1"
-        ]
-      },
-      "seconds": 0.5329
-    },
-    {
-      "case": "two matching inspections",
-      "engine": "rules",
-      "expected": {
-        "decision": "approve",
-        "evidence": [
-          "s1",
-          "s2"
-        ]
-      },
-      "actual": {
-        "decision": "approve",
-        "evidence": [
-          "s1",
-          "s2"
-        ]
-      },
-      "seconds": 0.0
-    },
-    {
-      "case": "two matching inspections",
-      "engine": "qwen2.5:1.5b",
-      "expected": {
-        "decision": "approve",
-        "evidence": [
-          "s1",
-          "s2"
-        ]
-      },
-      "actual": {
-        "decision": "approve",
-        "evidence": [
-          "s1",
-          "s2"
-        ]
-      },
-      "seconds": 0.6919
-    },
-    {
-      "case": "future closure",
-      "engine": "rules",
-      "expected": {
-        "decision": "approve",
-        "evidence": [
-          "s1"
-        ]
-      },
-      "actual": {
-        "decision": "approve",
-        "evidence": [
-          "s1"
-        ]
-      },
-      "seconds": 0.0
-    },
-    {
-      "case": "future closure",
-      "engine": "qwen2.5:1.5b",
-      "expected": {
-        "decision": "approve",
-        "evidence": [
-          "s1"
-        ]
-      },
-      "actual": {
-        "decision": "approve",
-        "evidence": [
-          "s1"
-        ]
-      },
-      "seconds": 0.6668
+      "rules_seconds": 2.529192715883255e-05,
+      "model_seconds": 1.3172174170613289
     }
   ]
 }

@@ -9,9 +9,9 @@ from reviewer import route, rules, fallback_intents, check_claims
 import re
 
 
-def score(result):
-    cases = json.loads(Path("cases.json").read_text())
-    if result["fixture_sha256"] != digest("cases.json") or result[
+def score(result, cases_path=Path("cases.json")):
+    cases = json.loads(cases_path.read_text())
+    if result["fixture_sha256"] != digest(cases_path) or result[
         "reviewer_sha256"
     ] != digest("reviewer.py"):
         raise ValueError("source or fixture digest mismatch")
@@ -72,10 +72,12 @@ def score(result):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("file", nargs="?", default="results.json")
+    parser.add_argument("--cases", type=Path, default=Path("cases.json"))
+    args = parser.parse_args()
     try:
         print(
             json.dumps(
-                score(json.loads(Path(parser.parse_args().file).read_text())), indent=2
+                score(json.loads(Path(args.file).read_text()), args.cases), indent=2
             )
         )
     except ValueError as error:

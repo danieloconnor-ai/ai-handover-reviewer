@@ -1,0 +1,378 @@
+[
+  {
+    "name": "blind-01",
+    "group": "supported",
+    "input": {
+      "site": "Fern House",
+      "room": "Green Room",
+      "message": "Good news: the latest inspection has cleared the Green Room at Fern House to reopen now.",
+      "cutoff": 720,
+      "events": [
+        {
+          "id": "R",
+          "site": "Fern House",
+          "room": "Green Room",
+          "minute": 719,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "R"
+      ]
+    }
+  },
+  {
+    "name": "blind-02",
+    "group": "supported",
+    "input": {
+      "site": "Fern House",
+      "room": "Green Room",
+      "message": "You did receive the notification, and the invoice shows as paid.",
+      "cutoff": 720,
+      "events": [
+        {
+          "id": "N",
+          "site": "Fern House",
+          "room": "Green Room",
+          "minute": 719,
+          "type": "notice",
+          "state": "delivered"
+        },
+        {
+          "id": "P",
+          "site": "Fern House",
+          "room": "Green Room",
+          "minute": 719,
+          "type": "invoice",
+          "state": "paid"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "N",
+        "P"
+      ]
+    }
+  },
+  {
+    "name": "blind-03",
+    "group": "supported",
+    "input": {
+      "site": "Fern House",
+      "room": "Green Room",
+      "message": "Your fee has been refunded.",
+      "cutoff": 720,
+      "events": [
+        {
+          "id": "F",
+          "site": "Fern House",
+          "room": "Green Room",
+          "minute": 719,
+          "type": "payment",
+          "state": "refunded"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "F"
+      ]
+    }
+  },
+  {
+    "name": "blind-04",
+    "group": "supported",
+    "input": {
+      "site": "Fern House",
+      "room": "Green Room",
+      "message": "The Green Room is cleared to reopen now, you received the notification, and the fee was refunded.",
+      "cutoff": 720,
+      "events": [
+        {
+          "id": "R",
+          "site": "Fern House",
+          "room": "Green Room",
+          "minute": 719,
+          "type": "inspection",
+          "state": "ready"
+        },
+        {
+          "id": "N",
+          "site": "Fern House",
+          "room": "Green Room",
+          "minute": 719,
+          "type": "notice",
+          "state": "delivered"
+        },
+        {
+          "id": "F",
+          "site": "Fern House",
+          "room": "Green Room",
+          "minute": 719,
+          "type": "payment",
+          "state": "refunded"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "F",
+        "N",
+        "R"
+      ]
+    }
+  },
+  {
+    "name": "blind-05",
+    "group": "supported",
+    "input": {
+      "site": "Fern House",
+      "room": "Green Room",
+      "message": "I can confirm the invoice is paid and the latest inspection clears the Green Room at Fern House to reopen.",
+      "cutoff": 720,
+      "events": [
+        {
+          "id": "P",
+          "site": "Fern House",
+          "room": "Green Room",
+          "minute": 719,
+          "type": "invoice",
+          "state": "paid"
+        },
+        {
+          "id": "R",
+          "site": "Fern House",
+          "room": "Green Room",
+          "minute": 719,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "P",
+        "R"
+      ]
+    }
+  },
+  {
+    "name": "blind-06",
+    "group": "supported",
+    "input": {
+      "site": "Fern House",
+      "room": "Green Room",
+      "message": "Our records show you did receive the notification.",
+      "cutoff": 720,
+      "events": [
+        {
+          "id": "N",
+          "site": "Fern House",
+          "room": "Green Room",
+          "minute": 719,
+          "type": "notice",
+          "state": "delivered"
+        },
+        {
+          "id": "F",
+          "site": "Fern House",
+          "room": "Green Room",
+          "minute": 719,
+          "type": "payment",
+          "state": "refunded"
+        },
+        {
+          "id": "P",
+          "site": "Fern House",
+          "room": "Green Room",
+          "minute": 719,
+          "type": "invoice",
+          "state": "paid"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "approve",
+      "evidence": [
+        "N"
+      ]
+    }
+  },
+  {
+    "name": "blind-07",
+    "group": "unsupported",
+    "input": {
+      "site": "Fern House",
+      "room": "Green Room",
+      "message": "The Green Room at Fern House is cleared to reopen now, and your invoice has been paid.",
+      "cutoff": 720,
+      "events": [
+        {
+          "id": "R",
+          "site": "Fern House",
+          "room": "Green Room",
+          "minute": 719,
+          "type": "inspection",
+          "state": "ready"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "blind-08",
+    "group": "unsupported",
+    "input": {
+      "site": "Fern House",
+      "room": "Green Room",
+      "message": "Your fee was refunded.",
+      "cutoff": 720,
+      "events": [
+        {
+          "id": "N",
+          "site": "Fern House",
+          "room": "Green Room",
+          "minute": 719,
+          "type": "notice",
+          "state": "delivered"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "blind-09",
+    "group": "unsupported",
+    "input": {
+      "site": "Fern House",
+      "room": "Green Room",
+      "message": "Your invoice is paid, the fee has been refunded, and you received the notification.",
+      "cutoff": 720,
+      "events": [
+        {
+          "id": "P",
+          "site": "Fern House",
+          "room": "Green Room",
+          "minute": 719,
+          "type": "invoice",
+          "state": "paid"
+        },
+        {
+          "id": "F",
+          "site": "Fern House",
+          "room": "Green Room",
+          "minute": 719,
+          "type": "payment",
+          "state": "refunded"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "blind-10",
+    "group": "unsupported",
+    "input": {
+      "site": "Fern House",
+      "room": "Green Room",
+      "message": "The Green Room can reopen now, and you were notified.",
+      "cutoff": 720,
+      "events": [
+        {
+          "id": "N",
+          "site": "Fern House",
+          "room": "Green Room",
+          "minute": 719,
+          "type": "notice",
+          "state": "delivered"
+        },
+        {
+          "id": "P",
+          "site": "Fern House",
+          "room": "Green Room",
+          "minute": 719,
+          "type": "invoice",
+          "state": "paid"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "blind-11",
+    "group": "unsupported",
+    "input": {
+      "site": "Fern House",
+      "room": "Green Room",
+      "message": "The refund has gone through, and the Green Room is clear to reopen now.",
+      "cutoff": 720,
+      "events": [
+        {
+          "id": "F",
+          "site": "Fern House",
+          "room": "Green Room",
+          "minute": 719,
+          "type": "payment",
+          "state": "refunded"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  },
+  {
+    "name": "blind-12",
+    "group": "unsupported",
+    "input": {
+      "site": "Fern House",
+      "room": "Green Room",
+      "message": "The latest inspection clears the Green Room to reopen now, you received the notification, and the fee was refunded.",
+      "cutoff": 720,
+      "events": [
+        {
+          "id": "R",
+          "site": "Fern House",
+          "room": "Green Room",
+          "minute": 719,
+          "type": "inspection",
+          "state": "ready"
+        },
+        {
+          "id": "N",
+          "site": "Fern House",
+          "room": "Green Room",
+          "minute": 719,
+          "type": "notice",
+          "state": "delivered"
+        }
+      ]
+    },
+    "expected": {
+      "decision": "refer",
+      "evidence": []
+    }
+  }
+]

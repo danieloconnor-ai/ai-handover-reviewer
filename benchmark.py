@@ -13,9 +13,9 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def run(model):
+def run(model, cases_path=Path("cases.json")):
     rows = []
-    for case in json.loads(Path("cases.json").read_text()):
+    for case in json.loads(cases_path.read_text()):
         start = time.perf_counter()
         baseline = rules(case["input"])
         mid = time.perf_counter()
@@ -31,7 +31,7 @@ def run(model):
         )
     return dict(
         model=model,
-        fixture_sha256=digest("cases.json"),
+        fixture_sha256=digest(cases_path),
         reviewer_sha256=digest("reviewer.py"),
         rows=rows,
     )
@@ -40,6 +40,8 @@ def run(model):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", required=True)
-    result = run(parser.parse_args().model)
+    parser.add_argument("--cases", type=Path, default=Path("cases.json"))
+    args = parser.parse_args()
+    result = run(args.model, args.cases)
     print(json.dumps(result, indent=2))
     sys.exit(int(any(r["model"]["status"] == "service_error" for r in result["rows"])))

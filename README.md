@@ -2,6 +2,8 @@
 
 A staff member writes a customer update. The handover reviewer compares each statement with the job records and gives the staff member one of two answers: **approve the draft** or **hold it for a supervisor**. A person decides what to send.
 
+**[Try the two-minute service-desk demo](https://danieloconnor-ai.github.io/ai-handover-reviewer/)**. Choose what you would send, inspect the receipts, then simulate delivery and make the call again. It runs in your browser using two fictional snapshots from the Python rules.
+
 Suppose a cleaning supervisor writes **“Atrium can reopen. The customer was notified.”** That short update makes two promises a customer might rely on.
 
 | What the job records show | What the reviewer does |
@@ -128,3 +130,5 @@ Use the --rules-only flag to disable the fallback. The benchmark sends only unfa
 Daniel O’Connor’s service-business portfolio. The operating question comes from Daniel’s work on client handovers. Codex implemented the comparison, authored the original 22-case set and ran the checks. Claude supplied the blind messages and answer key. Codex encoded the brief’s site and room and assigned minute 719 to each available receipt for the noon cutoff. An independent human replay is pending. Python’s standard library keeps the deterministic reviewer runnable without a model installation or package dependencies.
 
 Contributors should run the unit tests, the example and the wrong-site variation above. When changing the policy, freeze a new answer key before running the model and report false approvals and referrals separately.
+
+To work on the public demo, open `docs/index.html` in a browser. Regenerate the two reviewer snapshots with `python3 build_demo.py` and run `python3 -m unittest -v test_demo` before publishing.

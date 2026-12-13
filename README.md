@@ -11,6 +11,29 @@ Suppose a cleaning supervisor writes **“Atrium can reopen. The customer was no
 
 The rules check familiar wording first. For an unfamiliar phrase, a local AI model suggests a meaning, such as “refund”. The rules still check the wording and look for the matching record for that room and site at the time of the update. A supervisor reviews anything the tool cannot verify.
 
+## Python and Rust on the same customer updates
+
+The Rust CLI implements the claim rules, evidence selection and local-model fallback independently. Daniel chose Rust for this portfolio exercise to demonstrate that the customer-facing decision can survive a change of implementation. Codex implemented and tested the port.
+
+Both versions reviewed **34 fictional messages** in two modes. All **68 comparisons** matched on the approve-or-refer decision and the exact sorted evidence IDs. The fallback comparison reuses the same recorded model text in both languages. One additional live Ollama smoke test approved “Atrium may now reopen.” with receipt `s1` in both versions.
+
+| Public set | Rules only · correct in each language | With recorded AI labels · correct in each language |
+|---|---:|---:|
+| 22 examples authored alongside the rules | 14/22 | 20/22 |
+| 12 separately worded examples | 6/12 | 6/12 |
+
+On the second set both implementations referred all twelve messages, including six supported by the records. The port reproduced this limitation. The comparison measures decisions and evidence on these inputs; runtime, memory use, diagnostic text and general compatibility outside this set were not benchmarked.
+
+From the repository root, with Python 3.12 and current stable Rust installed:
+
+```sh
+cargo build --locked --manifest-path rust/Cargo.toml
+rust/target/debug/handover-reviewer example.json --rules-only
+python3 compare_rust.py
+```
+
+The replay is offline after dependencies are installed. For a live model run, omit `--rules-only` and have curl and Ollama with `qwen2.5:1.5b` available. CI also runs Rust formatting, Clippy, unit tests and the cross-language comparison. [Rust implementation](rust/src/main.rs) · [Comparison runner](compare_rust.py)
+
 ## What happened with separately written wording?
 
 A fresh Claude session received only a [service-desk brief](challenge/brief.txt). Its first response supplied twelve fictional messages, the available receipts and an answer key. The wording and key were frozen before the local Qwen run. [Verbatim author response](challenge/author-response.json) · [Exact fixture transformation and verification](challenge/verify.py). The author ran via Claude CLI on 12 December 2026; the session did not capture an exact Claude model identifier. Author-response SHA-256: 003d70255ea3a2f4f7203b3ba85ba1b017ad152580f0282a9372cbe60951d576. The reviewer and its vocabulary stayed at the preceding published revision. This was a separate AI author, with no human customer participation.

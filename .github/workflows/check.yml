@@ -15,3 +15,9 @@ jobs:
       - run: python score.py results.json
       - run: python score.py --cases challenge/cases.json challenge/results.json
       - run: python challenge/verify.py && python challenge/mutations.py
+      - run: rustup toolchain install stable --profile minimal --component rustfmt --component clippy
+      - run: cargo +stable fmt --manifest-path rust/Cargo.toml -- --check
+      - run: cargo +stable clippy --locked --manifest-path rust/Cargo.toml --all-targets -- -D warnings
+      - run: cargo +stable test --locked --manifest-path rust/Cargo.toml
+      - run: cargo +stable build --locked --manifest-path rust/Cargo.toml
+      - run: python compare_rust.py

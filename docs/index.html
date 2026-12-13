@@ -22,11 +22,16 @@ footer p { margin: 0 0 .25rem; }
 textarea { scroll-margin-top:1rem; display:block; width:100%; margin:.5rem 0 1rem; padding:1rem; font:inherit; border:1px solid #729389; border-radius:.4rem; resize:vertical; }
 mark { background:#ffe5bc; color:#332817; }
 #items li { overflow-wrap:anywhere; margin-bottom:.8rem; }
+#exercise > section { padding:clamp(1rem,3vw,1.6rem); background:#fffefa; border:1px solid #d7dcd2; border-radius:12px; margin:1rem 0; }
+#exercise > section:has(textarea) { border-top:3px solid #176456; }
+#exercise #feedback, #summary { background:#edf4ee; }
+#summary { padding:1.3rem; border-radius:12px; overflow-wrap:anywhere; }
+@media(max-width:42rem) { #exercise button { width:100%; margin:.25rem 0; } }
 </style>
 <main>
 <header><span class="kicker">Facilities desk · Practice scenario</span><h1>Reply to the front desk</h1>
-<p>You’re coordinating a building inspection. Reception needs to know whether they can let people back into the atrium. The customer who booked the space also gets a separate message about reopening.</p>
-<p>Your job is to reply to <strong>reception</strong>. The job system handles the customer’s message. Check the suggested reply, fix any part the records don’t support, then update it when the customer’s delivery receipt arrives.</p></header>
+<p>You’re on the facilities desk. Reception wants to reopen the atrium. A separate system tells the customer when the room is ready.</p>
+<p>Read the job log, then edit the suggested reply to <strong>reception</strong>. Save it to see what changes when the customer’s message arrives. After two replies, you’ll see your results.</p></header>
 <noscript><p>Enable JavaScript to edit and check your reply.</p></noscript>
 <div id="exercise" hidden>
 <section><p id="stage" class="kicker"></p><h2 id="incoming" tabindex="-1">Reception asks you</h2><blockquote id="request"></blockquote></section>

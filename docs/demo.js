@@ -33,6 +33,7 @@ function check() {
   const assessment = assessReply(reply.value, scenario[state].events, state);
   ({firstIssue, verdict} = assessment);
   const {missingRoom, missingNotice} = assessment;
+  phoneTest.check(state, verdict, missingRoom, missingNotice);
   const rows = assessment.clauses.map(({text, record, supported}) => {
     const row = document.createElement("li");
     const quote = document.createElement(supported ? "strong" : "mark");
@@ -59,6 +60,7 @@ function check() {
   byId("result").focus();
 }
 reply.addEventListener("input", () => {
+  phoneTest.edit(state);
   verdict = null;
   firstIssue = null;
   byId("advance").hidden = true;
@@ -76,6 +78,7 @@ byId("edit").addEventListener("click", () => {
 });
 function saveAttempt() {
   if (!verdict) return;
+  phoneTest.advance(state, verdict);
   attempts.push({stage: byId("stage").textContent, reply: reply.value, verdict});
   verdict = null;
   if (state === "queued") {
@@ -94,9 +97,11 @@ function saveAttempt() {
   }));
   byId("summary").hidden = false;
   byId("finished").focus();
+  phoneTest.finish("Completed both questions");
 }
 byId("advance").addEventListener("click", saveAttempt);
 byId("restart").addEventListener("click", () => {
+  if (phoneTest.mode) { location.reload(); return; }
   attempts.length = 0;
   byId("trial-results").replaceChildren();
   byId("summary").hidden = true;
@@ -104,4 +109,4 @@ byId("restart").addEventListener("click", () => {
   render(true);
   byId("incoming").focus();
 });
-render(true);
+phoneTest.start(() => render(true), () => state);

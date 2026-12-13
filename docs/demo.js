@@ -9,13 +9,6 @@ const descriptions = {
   delivered: "The customer was notified."
 };
 
-// Match complete clauses only. Extra promises and unfamiliar wording need review.
-const requirements = [
-  [/^(?:(?:the )?atrium (?:can reopen|may now reopen|is (?:ready|cleared) to reopen|is cleared for reopening)|(?:visitors|people) (?:may|can) use the atrium again)$/i, "inspection", "ready"],
-  [/^(?:the )?(?:customer|client) (?:was notified|has been notified|received the notification|has received the notice)$/i, "notice", "delivered"],
-  [/^(?:the (?:message|notification) to the customer (?:is queued|is waiting to be sent)|the customer (?:has not|hasn[’']t) been notified yet)$/i, "notice", "queued"]
-];
-
 function render(reset) {
   passed = false;
   const current = scenario[state];
@@ -38,9 +31,8 @@ function check() {
   const rows = [];
   const covered = new Set();
   firstIssue = null;
-  const separator = /[.!;]+/g;
+  const separator = /[.!;\n]+/g;
   let start = 0;
-  const matchRule = text => requirements.find(([pattern]) => pattern.test(text.trim().replace(/\s+/g, " ")));
   function inspect(raw, offsetInReply) {
     const text = raw.trim();
     if (!text) return;
@@ -80,8 +72,8 @@ function check() {
   passed = rows.length > 0 && !firstIssue && !missingRoom && !missingNotice;
   byId("result").textContent = !rows.length ? "Write a reply to reception first"
     : firstIssue ? "Review the highlighted wording"
-    : missingRoom ? "Your wording is supported. Can reception reopen the atrium?"
-    : missingNotice ? "Your wording is supported. What does the log say about the customer’s message?"
+    : missingRoom ? "The log supports your message update. Add whether the atrium can reopen."
+    : missingNotice ? "The log supports your room update. Reception also asked whether the customer was notified. Add what the message record shows."
     : "Your reply answers reception’s question and is backed by the log";
   byId("items").replaceChildren(...rows);
   byId("advance").hidden = !passed;
@@ -102,6 +94,7 @@ byId("check").addEventListener("click", check);
 byId("edit").addEventListener("click", () => {
   reply.focus({preventScroll: true});
   if (firstIssue) reply.setSelectionRange(...firstIssue);
+  else reply.setSelectionRange(reply.value.length, reply.value.length);
   reply.scrollIntoView({block: "start"});
 });
 byId("advance").addEventListener("click", () => {

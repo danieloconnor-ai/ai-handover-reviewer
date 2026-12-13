@@ -11,6 +11,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest -v
+      - run: node test_claim_language.cjs
       - run: python reviewer.py example.json
       - run: python score.py results.json
       - run: python score.py --cases challenge/cases.json challenge/results.json

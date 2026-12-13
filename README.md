@@ -21,7 +21,7 @@ python3 explain.py example-hold.json --rules-only
 
 ```text
 Hold for a supervisor.
-'The customer was notified': Needs a record that the customer notification was delivered.
+“The customer was notified” — The notification is still queued (n1).
 ```
 
 The inspection already supports reopening, so the hold lists only the part that needs attention. Try changing the notification state from `queued` to `delivered` in a copy and run it again to see the supporting record IDs. Use `reviewer.py` for JSON output.

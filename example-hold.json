@@ -1,0 +1,24 @@
+{
+  "site": "Juniper",
+  "room": "Atrium",
+  "cutoff": 60,
+  "message": "Atrium can reopen. The customer was notified.",
+  "events": [
+    {
+      "id": "s1",
+      "site": "Juniper",
+      "room": "Atrium",
+      "minute": 60,
+      "type": "inspection",
+      "state": "ready"
+    },
+    {
+      "id": "n1",
+      "site": "Juniper",
+      "room": "Atrium",
+      "minute": 60,
+      "type": "notice",
+      "state": "queued"
+    }
+  ]
+}

@@ -11,6 +11,21 @@ Suppose a cleaning supervisor writes **“Atrium can reopen. The customer was no
 
 The rules check familiar wording first. For an unfamiliar phrase, a local AI model suggests a meaning, such as “refund”. The rules still check the wording and look for the matching record for that room and site at the time of the update. A supervisor reviews anything the tool cannot verify.
 
+## See what needs checking
+
+Run the Python reviewer on the fictional queued-notification example:
+
+```sh
+python3 explain.py example-hold.json --rules-only
+```
+
+```text
+Hold for a supervisor.
+'The customer was notified': Needs a record that the customer notification was delivered.
+```
+
+The inspection already supports reopening, so the hold lists only the part that needs attention. Try changing the notification state from `queued` to `delivered` in a copy and run it again to see the supporting record IDs. Use `reviewer.py` for JSON output.
+
 ## Python and Rust on the same customer updates
 
 The Rust CLI implements the claim rules, evidence selection and local-model fallback independently. Daniel chose Rust for this portfolio exercise to demonstrate that the customer-facing decision can survive a change of implementation. Codex implemented and tested the port.

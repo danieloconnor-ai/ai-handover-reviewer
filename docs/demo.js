@@ -20,6 +20,7 @@ function render() {
   document.querySelectorAll("[data-choice]").forEach(b => b.setAttribute("aria-pressed", "false"));
   byId("draft").textContent = claims.map(c => c.text + ".").join(" ");
   list("records", events.map(e => e.id + " · " + descriptions[e.state]));
+  byId("stage").textContent = state === "queued" ? "1 of 2 · Notification queued" : "2 of 2 · Notification delivered";
   byId("question").textContent = state === "queued" ? "What would you send?" : "Delivery confirmed. What would you send now?";
   byId("feedback").hidden = true;
 }

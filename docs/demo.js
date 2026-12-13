@@ -40,7 +40,7 @@ function choose(choice) {
   document.querySelectorAll("[data-choice]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.choice === choice)));
   byId("answer").textContent = answer[choice];
   list("evidence", claims.map(c => c.text + " — " + (c.evidence.join(", ") || "no delivery receipt")));
-  byId("advance").textContent = state === "delivered" ? "Start again" : "Simulate delivery";
+  byId("advance").textContent = state === "delivered" ? "Start again" : "See what changes when the message arrives";
   byId("feedback").hidden = false;
   byId("result").focus();
 }

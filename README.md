@@ -11,6 +11,20 @@ Suppose a cleaning supervisor writes **“Atrium can reopen. The customer was no
 
 The rules check familiar wording first. For an unfamiliar phrase, a local AI model suggests a meaning, such as “refund”. The rules still check the wording and look for the matching record for that room and site at the time of the update. A supervisor reviews anything the tool cannot verify.
 
+## Can an operator find the right record faster?
+
+A service-desk operator can agree that a draft is ready and still struggle to point to the record behind a particular sentence. Daniel tested a small change to the approval message at Pristine. One version grouped the record IDs at the end. The other put each ID beside the statement it supported. Both versions gave the operator the same kind of choice menu, with the time and a plain-English description beside each ID.
+
+One operator reviewed eight fictional drafts after an untimed practice question. Each display had three approvals and one hold. On each approval the operator chose a record for a named statement. The record-choice clock started when the choices appeared, after the send decision. The comparison paired different drafts testing the same kind of claim and counted a pair only if the operator got both decisions and both records right without help.
+
+| Result | Grouped IDs | ID beside each statement |
+|---|---:|---:|
+| Correct send or hold decisions | 4/4 | 4/4 |
+| Correct record selections on approvals | 3/3 | 3/3 |
+| Supervisor referrals | 0 | 0 |
+
+**The operator picked the correct record faster with the per-statement display in all three qualifying pairs. The median paired saving was 2.95 seconds.** This was one operator working through fictional drafts. It gives us a reason to test the display with more people. Live customer outcomes and time saved over a shift remain unmeasured. [Approval display tested](https://github.com/danieloconnor-ai/ai-handover-reviewer/commit/cc2acd4)
+
 ## See what needs checking
 
 Run the Python reviewer on the fictional queued-notification example:

@@ -24,12 +24,24 @@ footer p { margin: 0 0 .25rem; }
   .casefile section + section { border-left: 0; border-top: 1px solid #d7dcd2; }
   .choices button { min-height: 48px; }
 }
+.choices { display: grid; }
 </style>
-<main><header><span class="kicker">Service desk / Fictional handover</span><h1>What can you tell reception?</h1><p>You’re on the facilities team. Reception asks, “Can we let people back into the atrium? Has the customer been told?” A colleague has drafted a reply for you to check.</p><p>Read each sentence of the draft and look for a job record that backs it up. Then tap what you’d send. The checker will explain its call. Nothing is sent in this exercise.</p></header><noscript><p>Enable JavaScript to try the two decisions.</p></noscript><div id="exercise" hidden>
-<div class="casefile"><section><h2>Draft for reception</h2><blockquote id="draft"></blockquote></section>
-<section><h2>Job records</h2><ul id="records"></ul></section></div>
-<section><p id="stage" class="kicker"></p><h2 id="question" tabindex="-1">What would you send?</h2><p id="context"></p><div class="choices" role="group" aria-labelledby="question"><button data-choice="both">“The atrium can reopen. The customer was notified.”</button><button data-choice="room">“The atrium can reopen.”</button><button data-choice="hold">Leave the reply unsent for now</button></div></section>
-<section id="feedback" hidden><h2 id="result" tabindex="-1"></h2><p id="answer"></p><ul id="evidence"></ul><button class="next" id="advance"></button></section>
+<main>
+<header><span class="kicker">Facilities desk · Practice scenario</span><h1>Reply to the front desk</h1>
+<p>You’re coordinating a building inspection. Reception needs to know whether they can let people back into the atrium. The customer who booked the space also gets a separate message about reopening.</p>
+<p>Your job is to reply to <strong>reception</strong>. The job system handles the customer’s message. Try two decisions as the records change. Your choices stay in this demo.</p></header>
+<noscript><p>Enable JavaScript to try the two decisions.</p></noscript>
+<div id="exercise" hidden>
+<section><p id="stage" class="kicker"></p><h2 id="incoming" tabindex="-1">Reception asks you</h2><blockquote id="request"></blockquote></section>
+<div class="casefile"><section><h2>What the job log shows</h2><ul id="records"></ul></section>
+<section><h2>Suggested reply to reception</h2><blockquote id="draft"></blockquote></section></div>
+<section><h2 id="question"></h2><p id="context"></p>
+<div class="choices" role="group" aria-labelledby="question">
+<button data-choice="both">Tell reception: “The atrium can reopen. The customer was notified.”</button>
+<button data-choice="room">Tell reception: “The atrium can reopen.”</button>
+<button data-choice="hold">Wait. Leave reception’s question unanswered for now.</button>
+</div></section>
+<section id="feedback" hidden><h2 id="result" tabindex="-1"></h2><p id="answer"></p><h3>How the checker read the draft</h3><ul id="evidence"></ul><button class="next" id="advance"></button></section>
 </div></main>
 <footer><p>This demo replays two decisions from the Python rules.</p><a href="https://github.com/danieloconnor-ai/ai-handover-reviewer">Source and evaluation on GitHub</a></footer>
-<script src="scenario.js"></script><script src="demo.js?v=reception-replies"></script></html>
+<script src="scenario.js"></script><script src="demo.js?v=front-desk"></script></html>

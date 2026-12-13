@@ -18,3 +18,15 @@ for (const phrase of [
 
 assert.equal(recognize('The customer has not yet been told'), 'notice/queued');
 assert.equal(recognize('The customer has now been notified'), 'notice/delivered');
+
+const assess = vm.runInNewContext(source + '\nassessReply');
+const events = [{type:'inspection',state:'ready'}, {type:'notice',state:'queued'}];
+const message = 'The atrium can reopen now. The customer was notified.';
+const result = assess(message, events, 'queued');
+assert.equal(result.verdict, 'Needs review');
+assert.equal(message.slice(...result.firstIssue), 'The customer was notified');
+assert.deepEqual(assess(message, events, 'queued'), result);
+assert.equal(assess('', events, 'queued').verdict, null);
+assert.equal(assess(message, [], 'queued').verdict, 'Needs review');
+assert.equal(assess('The atrium can reopen.', events, 'queued').verdict, 'Incomplete reply');
+assert.equal(assess('The atrium can reopen. The customer has not yet been told.', events, 'queued').verdict, 'Supported reply');

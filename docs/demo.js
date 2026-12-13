@@ -30,18 +30,10 @@ function render(reset) {
 }
 
 function check() {
-  const rows = [];
-  const covered = new Set();
-  firstIssue = null;
-  const separator = /[.!;\n]+/g;
-  let start = 0;
-  function inspect(raw, offsetInReply) {
-    const text = raw.trim();
-    if (!text) return;
-    const rule = matchRule(text);
-    const record = rule && scenario[state].events.find(e => e.type === rule[1]);
-    const supported = record && record.state === rule[2];
-    if (supported) covered.add(rule[1]);
+  const assessment = assessReply(reply.value, scenario[state].events, state);
+  ({firstIssue, verdict} = assessment);
+  const {missingRoom, missingNotice} = assessment;
+  const rows = assessment.clauses.map(({text, record, supported}) => {
     const row = document.createElement("li");
     const quote = document.createElement(supported ? "strong" : "mark");
     quote.textContent = text;
@@ -49,30 +41,8 @@ function check() {
       : record ? "Change this part. " + descriptions[record.state]
       : "I couldn’t match this wording. Use one fact per sentence. The job log above shows the room and message status.";
     row.append(quote, document.createElement("br"), reason);
-    rows.push(row);
-    if (!supported && !firstIssue) {
-      const offset = offsetInReply + raw.indexOf(text);
-      firstIssue = [offset, offset + text.length];
-    }
-  }
-  function inspectSentence(end) {
-    const sentence = reply.value.slice(start, end);
-    const parts = [...sentence.matchAll(/(?:^|\s+and\s+)(.*?)(?=\s+and\s+|$)/gis)];
-    if (parts.length > 1 && parts.some(part => matchRule(part[1])) && parts.every(part => part[1].trim())) {
-      for (const part of parts) inspect(part[1], start + part.index + part[0].length - part[1].length);
-    } else {
-      inspect(sentence, start);
-    }
-  }
-  for (const match of reply.value.matchAll(separator)) {
-    inspectSentence(match.index);
-    start = match.index + match[0].length;
-  }
-  inspectSentence(reply.value.length);
-  const missingRoom = state === "queued" && !covered.has("inspection");
-  const missingNotice = !covered.has("notice");
-  verdict = !rows.length ? null : firstIssue ? "Needs review"
-    : missingRoom || missingNotice ? "Incomplete reply" : "Supported reply";
+    return row;
+  });
   byId("result").textContent = !rows.length ? "Write a reply to reception first"
     : firstIssue ? "Review the highlighted wording"
     : missingRoom ? "The log supports your message update. Add whether the atrium can reopen."

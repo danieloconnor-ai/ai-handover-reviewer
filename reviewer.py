@@ -20,6 +20,15 @@ unknown (any other meaning, extra promise, negation or ambiguity). Return a JSON
 object with a single key labels, an array of strings. Do not add or drop clauses."""
 
 
+def unique_fields(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError("duplicate JSON key")
+        obj[key] = value
+    return obj
+
+
 def validate(case):
     for key in ("site", "room", "message"):
         if not isinstance(case[key], str) or not case[key].strip():
@@ -67,7 +76,7 @@ def request_labels(room, clauses, model, timeout):
         headers={"Content-Type": "application/json"},
     )
     with LOCAL.open(req, timeout=timeout) as response:
-        raw = json.load(response)["response"]
+        raw = json.load(response, object_pairs_hook=unique_fields)["response"]
         if not isinstance(raw, str):
             raise ValueError("invalid model response envelope")
         return raw
@@ -163,7 +172,7 @@ def route(case, model=DEFAULT_MODEL, timeout=35, *, replay=False, raw=None):
                 case["room"], [c["text"] for c in unknown], model, timeout
             )
         trace["raw"] = raw
-        labels = json.loads(raw)
+        labels = json.loads(raw, object_pairs_hook=unique_fields)
         if not isinstance(labels, dict) or set(labels) != {"labels"}:
             raise ValueError("invalid label schema")
         labels = labels["labels"]
@@ -217,7 +226,10 @@ if __name__ == "__main__":
     try:
         print(
             json.dumps(
-                review(json.load(args.file), None if args.rules_only else args.model)
+                review(
+                    json.load(args.file, object_pairs_hook=unique_fields),
+                    None if args.rules_only else args.model,
+                )
             )
         )
     except (KeyError, ValueError, TypeError) as error:

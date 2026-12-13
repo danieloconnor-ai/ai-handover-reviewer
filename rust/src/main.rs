@@ -1,3 +1,4 @@
+mod unique_json;
 use regex::Regex;
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -34,16 +35,20 @@ const REFUND: Requirement = ("payment", "refunded");
 const PAID: Requirement = ("invoice", "paid");
 const POLICY: &str = "Classify each supplied clause in order. Labels: reopen (the named room may open now),\nnotify (customer received a notification), refund (fee refunded), paid (invoice paid),\nunknown (any other meaning, extra promise, negation or ambiguity). Return a JSON\nobject with a single key labels, an array of strings. Do not add or drop clauses.";
 
+fn python_space(c: char) -> bool {
+    c.is_whitespace() || ('\u{1c}'..='\u{1f}').contains(&c)
+}
+
 impl Case {
     fn validate(&self) -> bool {
         let mut ids = HashSet::new();
         [&self.site, &self.room, &self.message]
             .iter()
-            .all(|s| !s.trim().is_empty())
+            .all(|s| !s.trim_matches(python_space).is_empty())
             && self.events.iter().all(|e| {
                 [&e.id, &e.site, &e.room, &e.kind, &e.state]
                     .iter()
-                    .all(|s| !s.trim().is_empty())
+                    .all(|s| !s.trim_matches(python_space).is_empty())
                     && ids.insert(&e.id)
             })
     }
@@ -79,7 +84,6 @@ fn direct(text: &str, room: &str) -> Option<Requirement> {
     }
 }
 fn fallback(text: &str, room: &str, label: &str) -> Option<Requirement> {
-    let text = text.strip_prefix("the ").unwrap_or(text);
     let (subjects, predicates, req): (&[&str], &[&str], Requirement) = match label {
         "reopen" => (
             &[room],
@@ -105,7 +109,12 @@ fn fallback(text: &str, room: &str, label: &str) -> Option<Requirement> {
     };
     subjects
         .iter()
-        .any(|s| predicates.iter().any(|p| text == format!("{s} {p}")))
+        .any(|s| {
+            predicates.iter().any(|p| {
+                let phrase = format!("{s} {p}");
+                text == phrase || text.strip_prefix("the ") == Some(phrase.as_str())
+            })
+        })
         .then_some(req)
 }
 enum Mode {
@@ -143,7 +152,7 @@ fn live(model: &str, room: &str, unknown: &[&str]) -> Result<String, String> {
     if wrote.is_err() || !out.status.success() {
         return Err("local model unavailable".into());
     }
-    let envelope: Value = serde_json::from_slice(&out.stdout).map_err(|e| e.to_string())?;
+    let envelope: Value = unique_json::parse(&out.stdout).map_err(|e| e.to_string())?;
     envelope["response"]
         .as_str()
         .map(str::to_owned)
@@ -156,13 +165,13 @@ struct Labels {
 }
 fn review(case: &Case, mode: Mode) -> Value {
     let hold = json!({"decision":"refer","evidence":[]});
-    let msg = case.message.trim();
-    let splitter = Regex::new(r"(?i)\s+and\s+|[.;]").unwrap();
+    let msg = case.message.trim_matches(python_space);
+    let splitter = Regex::new(r"(?i)[\s\x1c-\x1f]+and[\s\x1c-\x1f]+|[.;]").unwrap();
     let room = case.room.as_str().case_fold().collect::<String>();
     let mut ids = BTreeSet::new();
     let mut unknown = Vec::new();
     for part in splitter.split(msg.strip_suffix('.').unwrap_or(msg)) {
-        let part = part.trim();
+        let part = part.trim_matches(python_space);
         if let Some(req) = direct(&part.case_fold().collect::<String>(), &room) {
             let evidence = case.evidence(req);
             if evidence.is_empty() {
@@ -183,7 +192,7 @@ fn review(case: &Case, mode: Mode) -> Value {
                 Err(_) => return json!({"decision":"refer","evidence":[],"reason":"service_error"}),
             },
         };
-        let labels = match serde_json::from_str::<Labels>(&raw) {
+        let labels = match unique_json::parse::<Labels>(raw.as_bytes()) {
             Ok(v) if v.labels.len() == unknown.len() => v.labels,
             _ => return json!({"decision":"refer","evidence":[],"reason":"invalid_output"}),
         };
@@ -221,7 +230,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     } else {
         input = fs::read_to_string(file)?;
     }
-    let case: Case = serde_json::from_str(&input)?;
+    let case: Case = unique_json::parse(input.as_bytes())?;
     if !case.validate() {
         return Err("invalid handover fields or duplicate event ID".into());
     }
@@ -249,6 +258,14 @@ mod tests {
         c.events.push(event);
         assert_eq!(review(&c, Mode::Rules)["decision"], "refer");
     }
+    #[test]
+    fn optional_article_preserves_room_name() {
+        assert_eq!(
+            fallback("the lounge may now reopen", "the lounge", "reopen"),
+            Some(OPEN)
+        );
+    }
+
     #[test]
     fn label_cannot_widen_scope() {
         let mut c: Case = serde_json::from_str(include_str!("../../example.json")).unwrap();

@@ -3,6 +3,7 @@
 import json
 import subprocess
 from pathlib import Path
+from parser_regressions import check
 from reviewer import route
 from score import score
 
@@ -51,5 +52,9 @@ def compare(folder):
 
 
 if __name__ == "__main__":
+    subprocess.run(
+        ["cargo", "build", "--locked", "--manifest-path", "rust/Cargo.toml"], check=True
+    )
     for folder in (Path("."), Path("challenge")):
         compare(folder)
+    check()

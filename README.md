@@ -32,6 +32,8 @@ rust/target/debug/handover-reviewer example.json --rules-only
 python3 compare_rust.py
 ```
 
+The comparison rebuilds Rust before every run. The original 68 comparisons comprise 10 matching approvals and 58 matching referrals. Separate regression checks exercise duplicate JSON keys in handovers and model labels, and whitespace characters U+001C through U+001F at field boundaries and around “and”. Both input parsers reject repeated object keys, including keys in nested metadata. Ambiguous model labels refer the handover. Rust also preserves an initial “The” in a room name when interpreting reopening language.
+
 The replay is offline after dependencies are installed. For a live model run, omit `--rules-only` and have curl and Ollama with `qwen2.5:1.5b` available. CI also runs Rust formatting, Clippy, unit tests and the cross-language comparison. [Rust implementation](rust/src/main.rs) · [Comparison runner](compare_rust.py)
 
 ## What happened with separately written wording?

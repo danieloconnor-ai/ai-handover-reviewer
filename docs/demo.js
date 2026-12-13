@@ -111,6 +111,7 @@ function saveAttempt() {
   if (state === "queued") {
     state = "delivered";
     render(false);
+    byId("stage").textContent += " · Previous reply saved: " + attempts[0].verdict;
     byId("stage").scrollIntoView({block: "start"});
     byId("incoming").focus({preventScroll: true});
     return;

@@ -3,7 +3,7 @@ let state = "queued";
 const descriptions = {
   ready: "Inspection marked the room ready to reopen.",
   queued: "Customer notification is waiting to be sent.",
-  delivered: "Customer notification was delivered."
+  delivered: "The message to the customer was delivered."
 };
 
 function list(id, items) {
@@ -19,9 +19,12 @@ function render() {
   byId("exercise").hidden = false;
   document.querySelectorAll("[data-choice]").forEach(b => b.setAttribute("aria-pressed", "false"));
   byId("draft").textContent = claims.map(c => c.text + ".").join(" ");
-  list("records", events.map(e => e.id + " · " + descriptions[e.state]));
+  list("records", events.map(e => descriptions[e.state]));
   byId("stage").textContent = state === "queued" ? "1 of 2 · Notification queued" : "2 of 2 · Notification delivered";
-  byId("question").textContent = state === "queued" ? "What would you send?" : "The customer’s message has arrived. What can you tell reception now?";
+  byId("question").textContent = state === "queued" ? "Which reply would you send to reception?" : "Which reply would you send to reception now?";
+  byId("context").textContent = state === "queued"
+    ? "Reception is waiting for your reply. Check what the inspection says and whether the message to the customer has gone out."
+    : "Earlier, the message to the customer was waiting to go out. Now there’s a delivery receipt. The inspection still says the atrium can reopen.";
   byId("feedback").hidden = true;
 }
 
@@ -39,7 +42,7 @@ function choose(choice) {
   }
   document.querySelectorAll("[data-choice]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.choice === choice)));
   byId("answer").textContent = answer[choice];
-  list("evidence", claims.map(c => c.text + " — " + (c.evidence.join(", ") || "no delivery receipt")));
+  list("evidence", claims.map(c => c.text + " — " + (c.evidence.map(id => descriptions[scenario[state].events.find(event => event.id === id).state]).join(" ") || "no delivery receipt")));
   byId("advance").textContent = state === "delivered" ? "Start again" : "See what changes when the message arrives";
   byId("feedback").hidden = false;
   byId("result").focus();

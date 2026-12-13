@@ -1,7 +1,8 @@
 const byId = id => document.getElementById(id);
 let state = "queued";
 let firstIssue = null;
-let passed = false;
+let verdict = null;
+const attempts = [];
 const reply = byId("reply");
 const descriptions = {
   ready: "The atrium can reopen.",
@@ -10,7 +11,7 @@ const descriptions = {
 };
 
 function render(reset) {
-  passed = false;
+  verdict = null;
   const current = scenario[state];
   const first = state === "queued";
   byId("exercise").hidden = false;
@@ -69,20 +70,21 @@ function check() {
   inspectSentence(reply.value.length);
   const missingRoom = state === "queued" && !covered.has("inspection");
   const missingNotice = !covered.has("notice");
-  passed = rows.length > 0 && !firstIssue && !missingRoom && !missingNotice;
+  verdict = !rows.length ? null : firstIssue ? "Needs review"
+    : missingRoom || missingNotice ? "Incomplete reply" : "Supported reply";
   byId("result").textContent = !rows.length ? "Write a reply to reception first"
     : firstIssue ? "Review the highlighted wording"
     : missingRoom ? "The log supports your message update. Add whether the atrium can reopen."
     : missingNotice ? "The log supports your room update. Reception also asked whether the customer was notified. Add what the message record shows."
     : "Your reply answers reception’s question and is backed by the log";
   byId("items").replaceChildren(...rows);
-  byId("advance").hidden = !passed;
-  byId("advance").textContent = state === "queued" ? "See what changes when the message arrives" : "Start again";
+  byId("advance").hidden = !verdict;
+  byId("advance").textContent = state === "queued" ? "Save attempt and go to question 2" : "Save attempt and finish trial";
   byId("feedback").hidden = false;
   byId("result").focus();
 }
 reply.addEventListener("input", () => {
-  passed = false;
+  verdict = null;
   firstIssue = null;
   byId("advance").hidden = true;
   if (!byId("feedback").hidden) {
@@ -98,9 +100,31 @@ byId("edit").addEventListener("click", () => {
   reply.scrollIntoView({block: "start"});
 });
 byId("advance").addEventListener("click", () => {
-  if (!passed) return;
-  state = state === "queued" ? "delivered" : "queued";
-  render(state === "queued");
+  if (!verdict) return;
+  attempts.push({stage: byId("stage").textContent, reply: reply.value, verdict});
+  verdict = null;
+  if (state === "queued") {
+    state = "delivered";
+    render(false);
+    byId("stage").scrollIntoView({block: "start"});
+    byId("incoming").focus({preventScroll: true});
+    return;
+  }
+  byId("exercise").hidden = true;
+  byId("trial-results").replaceChildren(...attempts.map(attempt => {
+    const row = document.createElement("li");
+    row.textContent = attempt.stage + " · " + attempt.verdict + " — " + attempt.reply;
+    return row;
+  }));
+  byId("summary").hidden = false;
+  byId("finished").focus();
+});
+byId("restart").addEventListener("click", () => {
+  attempts.length = 0;
+  byId("trial-results").replaceChildren();
+  byId("summary").hidden = true;
+  state = "queued";
+  render(true);
   byId("incoming").focus();
 });
 render(true);

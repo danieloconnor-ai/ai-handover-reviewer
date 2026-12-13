@@ -21,7 +21,7 @@ function render() {
   byId("draft").textContent = claims.map(c => c.text + ".").join(" ");
   list("records", events.map(e => e.id + " · " + descriptions[e.state]));
   byId("stage").textContent = state === "queued" ? "1 of 2 · Notification queued" : "2 of 2 · Notification delivered";
-  byId("question").textContent = state === "queued" ? "What would you send?" : "Delivery confirmed. What would you send now?";
+  byId("question").textContent = state === "queued" ? "What would you send?" : "The customer’s message has arrived. What can you tell reception now?";
   byId("feedback").hidden = true;
 }
 
@@ -29,7 +29,7 @@ function choose(choice) {
   const {claims, decision, shortDecision} = scenario[state];
   const complete = decision === "approve";
   const answer = {
-    both: complete ? "Both sentences have supporting records." : "The second sentence is premature. A queued message may still be waiting to go out.",
+    both: complete ? "The inspection confirms the atrium can reopen. The delivery record now confirms the customer was notified, so you can include both details in your reply." : "The second sentence is premature. A queued message may still be waiting to go out.",
     room: shortDecision === "approve" ? (complete ? "The reopening sentence is supported. You can now include the notification update too." : "You can tell reception the room is ready. Leave out the notification until delivery is confirmed.") : "The reopening sentence needs evidence.",
     hold: complete ? "You can hold it for a person to review, although both sentences now have evidence." : "Holding the full draft is reasonable. You could still send the reopening sentence on its own."
   };

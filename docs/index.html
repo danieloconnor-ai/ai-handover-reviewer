@@ -3,12 +3,33 @@
 <meta name="description" content="Review a fictional handover, check two job records and decide what reception can safely tell the customer."><title>Would you send this update? · Handover reviewer</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#192d2b;font:1rem/1.55 system-ui,sans-serif}main,footer{max-width:52rem;margin:auto;padding:2rem clamp(1rem,5vw,3rem)}header{border-top:5px solid #116456;padding-top:1rem}h1{font:clamp(2.4rem,7vw,4.2rem)/1.04 Georgia,serif;letter-spacing:-.045em;margin:.6rem 0}h2{font-size:1.15rem;margin:0 0 .65rem}section{margin:1.5rem 0}blockquote{background:white;border-left:4px solid #18705f;margin:0;padding:1rem 1.25rem;font:1.4rem/1.45 Georgia,serif}ul{padding-left:1.4rem}li{margin:.4rem 0}button{font:inherit;min-height:44px;text-align:left;background:white;color:#173e36;border:1px solid #729389;border-radius:.4rem;padding:.65rem 1rem;cursor:pointer}button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #174e43}button:hover{background:#e4f0e8}button:focus-visible,a:focus-visible{outline:3px solid #82451b;outline-offset:3px}.choices{display:flex;flex-wrap:wrap;gap:.5rem}.next{background:#174e43;color:white}.next:hover{background:#103e35}#feedback{border-top:1px solid #98aaa4;padding-top:1rem}footer{padding-top:0}a{color:#18594d}
+
+main, footer { max-width: 62rem; }
+header p { max-width: 60ch; }
+.kicker { color: #376357; font-size: .8rem; font-weight: 650; letter-spacing: .055em; }
+.casefile { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1.25rem; background: #fffefa; border: 1px solid #d7dcd2; border-radius: .8rem; }
+.casefile section { margin: 0; padding: clamp(1rem, 3vw, 1.6rem); }
+.casefile section + section { border-left: 1px solid #d7dcd2; }
+blockquote { padding: .15rem 0 .15rem .85rem; background: transparent; }
+#records { list-style: none; margin: 0; padding: 0; }
+#records li + li { border-top: 1px solid #e1e5dc; padding-top: .55rem; }
+#stage { margin-bottom: .25rem; }
+#feedback { padding: 1.25rem; border: 1px solid #bdcfc3; border-radius: .8rem; background: #eef4ed; }
+.choices button[aria-pressed="true"] { background: #daeae0; }
+footer { font-size: .88rem; }
+footer p { margin: 0 0 .25rem; }
+@media (max-width: 42rem) {
+  main { padding-top: 1rem; }
+  .casefile, .choices { display: grid; grid-template-columns: 1fr; }
+  .casefile section + section { border-left: 0; border-top: 1px solid #d7dcd2; }
+  .choices button { min-height: 48px; }
+}
 </style>
-<main><header>Service desk · Fictional handover<h1>Would you send this update?</h1><p>Reception needs to know whether the atrium can reopen and whether the customer has heard.</p><p>This demo replays two decisions from the Python rules using fictional records.</p></header><noscript><p>Enable JavaScript to try the two decisions.</p></noscript><div id="exercise" hidden>
-<section><h2>Draft for reception</h2><blockquote id="draft"></blockquote></section>
-<section><h2>Job records</h2><ul id="records"></ul></section>
-<section><h2 id="question" tabindex="-1">What would you send?</h2><div class="choices" role="group" aria-labelledby="question"><button data-choice="both">Send both sentences</button><button data-choice="room">Send only the reopening sentence</button><button data-choice="hold">Hold the whole draft</button></div></section>
+<main><header><span class="kicker">Service desk / Fictional handover</span><h1>Would you send this update?</h1><p>Read the draft and the two job records. Choose what you’d tell reception, then see what changes when the message arrives.</p></header><noscript><p>Enable JavaScript to try the two decisions.</p></noscript><div id="exercise" hidden>
+<div class="casefile"><section><h2>Draft for reception</h2><blockquote id="draft"></blockquote></section>
+<section><h2>Job records</h2><ul id="records"></ul></section></div>
+<section><p id="stage" class="kicker"></p><h2 id="question" tabindex="-1">What would you send?</h2><div class="choices" role="group" aria-labelledby="question"><button data-choice="both">Send both sentences</button><button data-choice="room">Send only the reopening sentence</button><button data-choice="hold">Hold the whole draft</button></div></section>
 <section id="feedback" hidden><h2 id="result" tabindex="-1"></h2><p id="answer"></p><ul id="evidence"></ul><button class="next" id="advance"></button></section>
 </div></main>
-<footer><a href="https://github.com/danieloconnor-ai/ai-handover-reviewer">Source and evaluation on GitHub</a></footer>
+<footer><p>This demo replays two decisions from the Python rules.</p><a href="https://github.com/danieloconnor-ai/ai-handover-reviewer">Source and evaluation on GitHub</a></footer>
 <script src="scenario.js"></script><script src="demo.js"></script></html>

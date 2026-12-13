@@ -15,6 +15,7 @@ function render(reset) {
   const current = scenario[state];
   const first = state === "queued";
   byId("exercise").hidden = false;
+  byId("check").textContent = first ? "Save reply and continue" : "Save reply and finish";
   byId("stage").textContent = first ? "1 of 2 · Before delivery" : "2 of 2 · After delivery";
   byId("request").textContent = first
     ? "“Can we let people back into the atrium? Has the customer been told?”"
@@ -77,6 +78,10 @@ function check() {
     : missingRoom ? "The log supports your message update. Add whether the atrium can reopen."
     : missingNotice ? "The log supports your room update. Reception also asked whether the customer was notified. Add what the message record shows."
     : "Your reply answers reception’s question and is backed by the log";
+  if (verdict === "Supported reply") {
+    saveAttempt();
+    return;
+  }
   byId("items").replaceChildren(...rows);
   byId("advance").hidden = !verdict;
   byId("advance").textContent = state === "queued" ? "Save attempt and go to question 2" : "Save attempt and finish trial";
@@ -99,7 +104,7 @@ byId("edit").addEventListener("click", () => {
   else reply.setSelectionRange(reply.value.length, reply.value.length);
   reply.scrollIntoView({block: "start"});
 });
-byId("advance").addEventListener("click", () => {
+function saveAttempt() {
   if (!verdict) return;
   attempts.push({stage: byId("stage").textContent, reply: reply.value, verdict});
   verdict = null;
@@ -118,7 +123,8 @@ byId("advance").addEventListener("click", () => {
   }));
   byId("summary").hidden = false;
   byId("finished").focus();
-});
+}
+byId("advance").addEventListener("click", saveAttempt);
 byId("restart").addEventListener("click", () => {
   attempts.length = 0;
   byId("trial-results").replaceChildren();

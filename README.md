@@ -2,7 +2,7 @@
 
 A staff member writes a customer update. The handover reviewer compares each statement with the job records and gives the staff member one of two answers: **approve the draft** or **hold it for a supervisor**. A person decides what to send.
 
-**[Try the two-minute service-desk demo](https://danieloconnor-ai.github.io/ai-handover-reviewer/)**. Choose what you would send, inspect the receipts, then simulate delivery and make the call again. It runs in your browser using two fictional snapshots from the Python rules.
+**[Try the two-minute service-desk demo](https://danieloconnor-ai.github.io/ai-handover-reviewer/)**. Write a reply to reception, check each part against the job log, edit flagged wording, then revisit your reply after delivery. A small browser-side phrase checker marks unfamiliar wording for human review. It runs in your browser using two fictional snapshots from the Python rules.
 
 Suppose a cleaning supervisor writes **“Atrium can reopen. The customer was notified.”** That short update makes two promises a customer might rely on.
 

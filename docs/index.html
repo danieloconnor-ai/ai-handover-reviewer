@@ -7,41 +7,35 @@
 main, footer { max-width: 62rem; }
 header p { max-width: 60ch; }
 .kicker { color: #376357; font-size: .8rem; font-weight: 650; letter-spacing: .055em; }
-.casefile { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1.25rem; background: #fffefa; border: 1px solid #d7dcd2; border-radius: .8rem; }
-.casefile section { margin: 0; padding: clamp(1rem, 3vw, 1.6rem); }
-.casefile section + section { border-left: 1px solid #d7dcd2; }
 blockquote { padding: .15rem 0 .15rem .85rem; background: transparent; }
 #records { list-style: none; margin: 0; padding: 0; }
 #records li + li { border-top: 1px solid #e1e5dc; padding-top: .55rem; }
 #stage { margin-bottom: .25rem; }
 #feedback { padding: 1.25rem; border: 1px solid #bdcfc3; border-radius: .8rem; background: #eef4ed; }
-.choices button[aria-pressed="true"] { background: #daeae0; }
 footer { font-size: .88rem; }
 footer p { margin: 0 0 .25rem; }
 @media (max-width: 42rem) {
   main { padding-top: 1rem; }
-  .casefile, .choices { display: grid; grid-template-columns: 1fr; }
-  .casefile section + section { border-left: 0; border-top: 1px solid #d7dcd2; }
-  .choices button { min-height: 48px; }
 }
-.choices { display: grid; }
+[hidden] { display:none !important; }
+#exercise button { min-height:48px; }
+textarea { display:block; width:100%; margin:.5rem 0 1rem; padding:1rem; font:inherit; border:1px solid #729389; border-radius:.4rem; resize:vertical; }
+mark { background:#ffe5bc; color:#332817; }
+#items li { overflow-wrap:anywhere; margin-bottom:.8rem; }
 </style>
 <main>
 <header><span class="kicker">Facilities desk · Practice scenario</span><h1>Reply to the front desk</h1>
 <p>You’re coordinating a building inspection. Reception needs to know whether they can let people back into the atrium. The customer who booked the space also gets a separate message about reopening.</p>
-<p>Your job is to reply to <strong>reception</strong>. The job system handles the customer’s message. Try two decisions as the records change. Your choices stay in this demo.</p></header>
-<noscript><p>Enable JavaScript to try the two decisions.</p></noscript>
+<p>Your job is to reply to <strong>reception</strong>. The job system handles the customer’s message. Check the suggested reply, fix any part the records don’t support, then update it when the customer’s delivery receipt arrives.</p></header>
+<noscript><p>Enable JavaScript to edit and check your reply.</p></noscript>
 <div id="exercise" hidden>
 <section><p id="stage" class="kicker"></p><h2 id="incoming" tabindex="-1">Reception asks you</h2><blockquote id="request"></blockquote></section>
-<div class="casefile"><section><h2>What the job log shows</h2><ul id="records"></ul></section>
-<section><h2>Suggested reply to reception</h2><blockquote id="draft"></blockquote></section></div>
-<section><h2 id="question"></h2><p id="context"></p>
-<div class="choices" role="group" aria-labelledby="question">
-<button data-choice="both">Tell reception: “The atrium can reopen. The customer was notified.”</button>
-<button data-choice="room">Tell reception: “The atrium can reopen.”</button>
-<button data-choice="hold">Wait. Leave reception’s question unanswered for now.</button>
-</div></section>
-<section id="feedback" hidden><h2 id="result" tabindex="-1"></h2><p id="answer"></p><h3>How the checker read the draft</h3><ul id="evidence"></ul><button class="next" id="advance"></button></section>
+<section><h2>What the job log shows</h2><ul id="records"></ul></section>
+<section><h2>From facilities · To reception</h2><label for="reply">Edit the suggested reply or write your own. Give each fact its own sentence.</label>
+<textarea id="reply" rows="4" maxlength="1000" spellcheck="false" autocomplete="off" aria-describedby="privacy"></textarea>
+<p id="privacy">Practice only. This demo checks the text locally. Nothing is sent to reception.</p>
+<button id="check" class="next">Check my reply</button></section>
+<section id="feedback" hidden><h2 id="result" tabindex="-1"></h2><ul id="items"></ul><button id="edit">Edit my reply</button> <button id="advance" class="next"></button></section>
 </div></main>
-<footer><p>This demo replays two decisions from the Python rules.</p><a href="https://github.com/danieloconnor-ai/ai-handover-reviewer">Source and evaluation on GitHub</a></footer>
-<script src="scenario.js"></script><script src="demo.js?v=front-desk"></script></html>
+<footer><p>This simplified browser checker matches familiar wording against two fictional records. Unfamiliar wording needs a person to review it.</p><a href="https://github.com/danieloconnor-ai/ai-handover-reviewer">Source and evaluation on GitHub</a></footer>
+<script src="scenario.js"></script><script src="demo.js?v=editable-1"></script></html>

@@ -17,7 +17,11 @@ RECORD_NEEDED = {
 
 def explain(trace, case=None):
     if trace["final"]["decision"] == "approve":
-        return "Ready to send. Supporting records: " + ", ".join(trace["final"]["evidence"])
+        lines = ["Ready to send."]
+        for claim in trace["claims"]:
+            records = ", ".join(claim["evidence"])
+            lines.append(f'“{claim["text"]}” — {records}')
+        return "\n".join(lines)
     lines = ["Hold for a supervisor."]
     for claim in trace["claims"]:
         if claim["evidence"]:

@@ -4,16 +4,16 @@ let firstIssue = null;
 let passed = false;
 const reply = byId("reply");
 const descriptions = {
-  ready: "The inspection says the atrium can reopen.",
+  ready: "The atrium can reopen.",
   queued: "The message to the customer is waiting to be sent.",
-  delivered: "The message to the customer was delivered."
+  delivered: "The customer was notified."
 };
 
 // Match complete clauses only. Extra promises and unfamiliar wording need review.
 const requirements = [
   [/^(?:(?:the )?atrium (?:can reopen|may now reopen|is (?:ready|cleared) to reopen|is cleared for reopening)|(?:visitors|people) (?:may|can) use the atrium again)$/i, "inspection", "ready"],
   [/^(?:the )?(?:customer|client) (?:was notified|has been notified|received the notification|has received the notice)$/i, "notice", "delivered"],
-  [/^the (?:message|notification) to the customer (?:is queued|is waiting to be sent)$/i, "notice", "queued"]
+  [/^(?:the (?:message|notification) to the customer (?:is queued|is waiting to be sent)|the customer (?:has not|hasn[’']t) been notified yet)$/i, "notice", "queued"]
 ];
 
 function render(reset) {
@@ -36,6 +36,7 @@ function render(reset) {
 
 function check() {
   const rows = [];
+  const covered = new Set();
   firstIssue = null;
   const separator = /[.!;]+/g;
   let start = 0;
@@ -46,12 +47,13 @@ function check() {
     const rule = matchRule(text);
     const record = rule && scenario[state].events.find(e => e.type === rule[1]);
     const supported = record && record.state === rule[2];
+    if (supported) covered.add(rule[1]);
     const row = document.createElement("li");
     const quote = document.createElement(supported ? "strong" : "mark");
     quote.textContent = text;
     const reason = supported ? "Backed by the log. " + descriptions[record.state]
       : record ? "Change this part. " + descriptions[record.state]
-      : "I couldn’t match this wording. Try one fact per sentence, for example “The atrium can reopen.”";
+      : "I couldn’t match this wording. Use one fact per sentence. The job log above shows the room and message status.";
     row.append(quote, document.createElement("br"), reason);
     rows.push(row);
     if (!supported && !firstIssue) {
@@ -73,21 +75,34 @@ function check() {
     start = match.index + match[0].length;
   }
   inspectSentence(reply.value.length);
-  passed = rows.length > 0 && !firstIssue;
+  const missingRoom = state === "queued" && !covered.has("inspection");
+  const missingNotice = !covered.has("notice");
+  passed = rows.length > 0 && !firstIssue && !missingRoom && !missingNotice;
   byId("result").textContent = !rows.length ? "Write a reply to reception first"
-    : firstIssue ? "Review the highlighted wording" : "Each statement you wrote is backed by the log";
+    : firstIssue ? "Review the highlighted wording"
+    : missingRoom ? "Your wording is supported. Can reception reopen the atrium?"
+    : missingNotice ? "Your wording is supported. What does the log say about the customer’s message?"
+    : "Your reply answers reception’s question and is backed by the log";
   byId("items").replaceChildren(...rows);
   byId("advance").hidden = !passed;
   byId("advance").textContent = state === "queued" ? "See what changes when the message arrives" : "Start again";
   byId("feedback").hidden = false;
   byId("result").focus();
 }
-reply.addEventListener("input", () => { passed = false; byId("feedback").hidden = true; });
+reply.addEventListener("input", () => {
+  passed = false;
+  firstIssue = null;
+  byId("advance").hidden = true;
+  if (!byId("feedback").hidden) {
+    byId("result").textContent = "Reply changed. Check it again when you’re ready.";
+    byId("items").replaceChildren();
+  }
+});
 byId("check").addEventListener("click", check);
 byId("edit").addEventListener("click", () => {
-  reply.scrollIntoView({block: "center"});
-  reply.focus();
+  reply.focus({preventScroll: true});
   if (firstIssue) reply.setSelectionRange(...firstIssue);
+  reply.scrollIntoView({block: "start"});
 });
 byId("advance").addEventListener("click", () => {
   if (!passed) return;

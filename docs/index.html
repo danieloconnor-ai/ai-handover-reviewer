@@ -19,7 +19,7 @@ footer p { margin: 0 0 .25rem; }
 }
 [hidden] { display:none !important; }
 #exercise button { min-height:48px; }
-textarea { display:block; width:100%; margin:.5rem 0 1rem; padding:1rem; font:inherit; border:1px solid #729389; border-radius:.4rem; resize:vertical; }
+textarea { scroll-margin-top:1rem; display:block; width:100%; margin:.5rem 0 1rem; padding:1rem; font:inherit; border:1px solid #729389; border-radius:.4rem; resize:vertical; }
 mark { background:#ffe5bc; color:#332817; }
 #items li { overflow-wrap:anywhere; margin-bottom:.8rem; }
 </style>
@@ -35,7 +35,7 @@ mark { background:#ffe5bc; color:#332817; }
 <textarea id="reply" rows="4" maxlength="1000" spellcheck="false" autocomplete="off" aria-describedby="privacy"></textarea>
 <p id="privacy">Practice only. This demo checks the text locally. Nothing is sent to reception.</p>
 <button id="check" class="next">Check my reply</button></section>
-<section id="feedback" hidden><h2 id="result" tabindex="-1"></h2><ul id="items"></ul><button id="edit">Edit my reply</button> <button id="advance" class="next"></button></section>
+<section id="feedback" hidden><h2 id="result" aria-describedby="items" tabindex="-1"></h2><ul id="items"></ul><button id="edit">Edit my reply</button> <button id="advance" class="next"></button></section>
 </div></main>
 <footer><p>This simplified browser checker matches familiar wording against two fictional records. Unfamiliar wording needs a person to review it.</p><a href="https://github.com/danieloconnor-ai/ai-handover-reviewer">Source and evaluation on GitHub</a></footer>
-<script src="scenario.js"></script><script src="demo.js?v=editable-1"></script></html>
+<script src="scenario.js"></script><script src="demo.js?v=editable-2"></script></html>

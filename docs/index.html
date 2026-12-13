@@ -28,8 +28,8 @@ footer p { margin: 0 0 .25rem; }
 <main><header><span class="kicker">Service desk / Fictional handover</span><h1>What can you tell reception?</h1><p>You’re on the facilities team. Reception asks, “Can we let people back into the atrium? Has the customer been told?” A colleague has drafted a reply for you to check.</p><p>Read each sentence of the draft and look for a job record that backs it up. Then tap what you’d send. The checker will explain its call. Nothing is sent in this exercise.</p></header><noscript><p>Enable JavaScript to try the two decisions.</p></noscript><div id="exercise" hidden>
 <div class="casefile"><section><h2>Draft for reception</h2><blockquote id="draft"></blockquote></section>
 <section><h2>Job records</h2><ul id="records"></ul></section></div>
-<section><p id="stage" class="kicker"></p><h2 id="question" tabindex="-1">What would you send?</h2><div class="choices" role="group" aria-labelledby="question"><button data-choice="both">Send both sentences</button><button data-choice="room">Send only the reopening sentence</button><button data-choice="hold">Wait before sending anything</button></div></section>
+<section><p id="stage" class="kicker"></p><h2 id="question" tabindex="-1">What would you send?</h2><p id="context"></p><div class="choices" role="group" aria-labelledby="question"><button data-choice="both">“The atrium can reopen. The customer was notified.”</button><button data-choice="room">“The atrium can reopen.”</button><button data-choice="hold">Leave the reply unsent for now</button></div></section>
 <section id="feedback" hidden><h2 id="result" tabindex="-1"></h2><p id="answer"></p><ul id="evidence"></ul><button class="next" id="advance"></button></section>
 </div></main>
 <footer><p>This demo replays two decisions from the Python rules.</p><a href="https://github.com/danieloconnor-ai/ai-handover-reviewer">Source and evaluation on GitHub</a></footer>
-<script src="scenario.js"></script><script src="demo.js"></script></html>
+<script src="scenario.js"></script><script src="demo.js?v=reception-replies"></script></html>

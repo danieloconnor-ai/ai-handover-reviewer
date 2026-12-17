@@ -15,7 +15,7 @@ function render(reset) {
   const current = scenario[state];
   const first = state === "queued";
   byId("exercise").hidden = false;
-  byId("check").textContent = first ? "Save reply and continue" : "Save reply and finish";
+  byId("check").textContent = first ? "Check my first reply" : "Check my second reply";
   byId("stage").textContent = first ? "1 of 2 · Before delivery" : "2 of 2 · After delivery";
   byId("request").textContent = first
     ? "“Can we let people back into the atrium? Has the customer been told?”"

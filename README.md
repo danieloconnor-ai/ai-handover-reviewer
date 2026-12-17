@@ -4,6 +4,10 @@ A staff member writes a customer update. The handover reviewer compares each sta
 
 **[Try the two-minute service-desk demo](https://danieloconnor-ai.github.io/ai-handover-reviewer/)**. Write a reply to reception, check each part against the job log, edit flagged wording, then revisit your reply after delivery. A small browser-side phrase checker marks unfamiliar wording for human review. It runs in your browser using two fictional snapshots from the Python rules.
 
+**First try:** Check the suggested reply without editing it. Notice which sentence the log cannot support. Save the attempt, then check the same words after delivery. Only the delivery record has changed.
+
+**Limits:** The browser exercise runs locally with two fictional states and sends nothing. The separate evaluation below scored both the rules and the hybrid reviewer at 6/12 on independently worded cases. The checks can refer valid wording to a person. The results do not establish production accuracy.
+
 [Try the reviewer in the client handover portal](https://danieloconnor-ai.github.io/client-handover-portal/inspection.html). A supervisor closes the atrium after the operator drafts an update. Try publishing the old draft, then correct it and compare the client view.
 
 Suppose a cleaning supervisor writes **“Atrium can reopen. The customer was notified.”** That short update makes two promises a customer might rely on.

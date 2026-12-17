@@ -27,25 +27,26 @@ mark { background:#ffe5bc; color:#332817; }
 #exercise #feedback, #summary { background:#edf4ee; }
 #summary { padding:1.3rem; border-radius:12px; overflow-wrap:anywhere; }
 @media(max-width:42rem) { #exercise button { width:100%; margin:.25rem 0; } }
+.try{display:inline-block;color:#fff;background:#07584d;border-radius:8px;padding:.75rem 1rem;font-weight:600} #reply{scroll-margin-top:7rem}
 </style>
 <main>
 <header><span class="kicker">Facilities desk · Practice scenario</span><h1>Reply to the front desk</h1>
-<p>You’re on the facilities desk. Reception wants to reopen the atrium. A separate system tells the customer when the room is ready.</p>
-<p>Read the job log, then edit the suggested reply to <strong>reception</strong>. Save it to see what changes when the customer’s message arrives. After two replies, you’ll see your results.</p></header>
+<p>Reception wants to open the atrium. Can you confirm the customer knows?</p>
+<p>Check the suggested reply unchanged. Compare the highlighted sentence with the log, then try again after delivery.</p><a class="try" href="#reply">Try the suggested reply ↓</a></header>
 <noscript><p>Enable JavaScript to edit and check your reply.</p></noscript>
 <section id="intake" hidden><h2>First visit on a phone</h2><p>This optional test saves your steps on this device: where you report difficulty, which checks needed work and whether a later edit passed. Your name and reply text are left out. At the end you can share the result with Daniel.</p><button id="record">Start recorded test</button> <button id="practice">Practise without recording</button></section>
 <section id="receipt" hidden><h2>Phone test record</h2><pre id="receipt-text" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><div id="assistance"></div><button id="share-result">Share result</button> <button id="download-result">Download result</button><p id="storage-status" role="status"></p></section>
 <div id="exercise" hidden>
 <section><p id="stage" class="kicker"></p><h2 id="incoming" tabindex="-1">Reception asks you</h2><blockquote id="request"></blockquote></section>
 <section><h2>What the job log shows</h2><ul id="records"></ul></section>
-<section><h2>From facilities · To reception</h2><label for="reply">Edit the suggested reply or write your own. Give each fact its own sentence.</label>
+<section><h2>From facilities · To reception</h2><label for="reply">Try the draft as written, or edit it using one sentence per fact.</label>
 <textarea id="reply" rows="4" maxlength="1000" spellcheck="false" autocomplete="off" aria-describedby="privacy"></textarea>
-<p id="privacy">Practice only. This demo checks the text locally. Nothing is sent to reception. Save your reply to move on. If a reply needs work, you can edit it or keep it as a practice attempt.</p>
+<p id="privacy">Practice only. This demo checks the text locally. Nothing is sent to reception. A supported reply saves automatically. If a reply needs work, you can edit it or keep it as a practice attempt.</p>
 <div id="observer" hidden><label for="stuck-at">If you get stuck, what are you trying to do?</label><select id="stuck-at"><option>Understand the task</option><option>Find the supporting record</option><option>Write my reply</option><option>Understand the feedback</option><option>Fix my reply</option><option>Go to the next question</option></select> <button id="stuck">Mark where I’m stuck</button> <button id="stop-test">End test here</button><p id="marker" role="status"></p></div>
 <button id="check" class="next">Check my reply</button></section>
 <section id="feedback" hidden><h2 id="result" aria-describedby="items" tabindex="-1"></h2><ul id="items"></ul><button id="edit">Edit my reply</button> <button id="advance" class="next"></button></section>
 </div>
 <section id="summary" hidden><h2 id="finished" tabindex="-1">Trial complete</h2><p>Here’s how the checker assessed each reply when you moved on. These results last until you restart or close this page.</p><ol id="trial-results"></ol><button id="restart">Start a new trial</button></section>
 </main>
-<footer><p>This simplified browser checker matches familiar wording against two fictional records. Unfamiliar wording needs a person to review it.</p><a href="https://github.com/danieloconnor-ai/ai-handover-reviewer">Source and evaluation on GitHub</a></footer>
-<script src="scenario.js"></script><script src="claim-language.js?v=2"></script><script src="phone-test.js?v=1"></script><script src="demo.js?v=phone1"></script></html>
+<footer><p>This simplified browser checker matches familiar wording against two fictional records. Unfamiliar wording needs a person to review it.</p><p><a href="https://danieloconnor-ai.github.io/client-handover-portal/live.html">Try the client portal next</a></p><a href="https://github.com/danieloconnor-ai/ai-handover-reviewer">Source and evaluation on GitHub</a></footer>
+<script src="scenario.js"></script><script src="claim-language.js?v=2"></script><script src="phone-test.js?v=1"></script><script src="demo.js?v=guide2"></script></html>
